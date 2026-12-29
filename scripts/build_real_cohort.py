@@ -20,6 +20,7 @@ import json
 import shutil
 import sys
 import tarfile
+import time
 import urllib.request
 from pathlib import Path
 from typing import Dict, List, Tuple
@@ -96,15 +97,37 @@ def query_gdc_file_table(extra_filters: list[dict], primary_tumor_only: bool = T
     return df
 
 
-def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 40):
-    """Stream GDC /data tar.gz batches in memory/tmp without accumulating >2 GB on disk."""
+def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_retries: int = 6):
+    """Stream GDC /data tar.gz batches with exponential backoff retries on transient disconnects."""
+    n_batches = (len(file_ids) + batch_size - 1) // batch_size
     for i in range(0, len(file_ids), batch_size):
         chunk = file_ids[i : i + batch_size]
-        print(f"  [GDC batch {i // batch_size + 1}/{(len(file_ids) + batch_size - 1) // batch_size}] {len(chunk)} files")
-        resp = requests.post(GDC_DATA, json={"ids": chunk}, timeout=600)
-        resp.raise_for_status()
-        buf = io.BytesIO(resp.content)
-        if len(chunk) == 1 and not resp.content[:2] == b"\x1f\x8b":
+        b_idx = i // batch_size + 1
+        print(f"  [GDC batch {b_idx}/{n_batches}] {len(chunk)} files", flush=True)
+
+        content: bytes | None = None
+        last_err: Exception | None = None
+        for attempt in range(1, max_retries + 1):
+            try:
+                with requests.post(GDC_DATA, json={"ids": chunk}, stream=True, timeout=(30, 300)) as resp:
+                    resp.raise_for_status()
+                    parts = []
+                    for blk in resp.iter_content(chunk_size=1024 * 1024):
+                        if blk:
+                            parts.append(blk)
+                    content = b"".join(parts)
+                break
+            except Exception as exc:
+                last_err = exc
+                wait = min(5 * attempt, 30)
+                print(f"    [WARN] GDC batch {b_idx} attempt {attempt}/{max_retries} failed ({exc}); retrying in {wait}s...", flush=True)
+                time.sleep(wait)
+
+        if content is None:
+            raise RuntimeError(f"GDC batch {b_idx} failed after {max_retries} attempts: {last_err}")
+
+        buf = io.BytesIO(content)
+        if len(chunk) == 1 and content[:2] != b"\x1f\x8b":
             yield chunk[0], buf
             continue
         try:
@@ -119,7 +142,6 @@ def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 40):
                     fid = mem.name.split("/")[0]
                     yield fid, io.BytesIO(fobj.read())
         except tarfile.ReadError:
-            # Single gzipped file returned directly by GDC when chunk size == 1
             buf.seek(0)
             yield chunk[0], buf
 
@@ -140,7 +162,7 @@ def fetch_tcga_rnaseq_log2_tpm(top_genes_keep: int = 6000) -> Tuple[pd.DataFrame
 
     gene_index: List[str] | None = None
     per_patient: Dict[str, List[np.ndarray]] = {}
-    for fid, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=50):
+    for fid, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=20):
         pid = fid_to_pid.get(fid)
         if not pid:
             continue
@@ -184,7 +206,7 @@ def fetch_tcga_cnv_ascat3(target_genes: List[str]) -> pd.DataFrame:
 
     target_set = set(target_genes)
     per_patient: Dict[str, List[np.ndarray]] = {}
-    for fid, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=50):
+    for fid, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=20):
         pid = fid_to_pid.get(fid)
         if not pid:
             continue
@@ -212,7 +234,7 @@ def fetch_tcga_snv_maf(min_mut_patients: int = 3) -> pd.DataFrame:
     )
     print(f"  SNV MAF files: {len(tbl)} across {tbl['patient_id'].nunique()} patients")
     frames = []
-    for _, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=100):
+    for _, fbuf in iter_gdc_downloaded_members(tbl["file_id"].tolist(), batch_size=50):
         raw = fbuf.read()
         if raw[:2] == b"\x1f\x8b":
             raw = gzip.decompress(raw)
