@@ -136,7 +136,8 @@ def ipcw_brier_scores(
         bs_vals.append(bs)
 
     if len(h_arr) >= 2 and (h_arr[-1] > h_arr[0]):
-        ibs = float(np.trapz(bs_vals, h_arr) / (h_arr[-1] - h_arr[0]))
+        trapz_fn = getattr(np, "trapezoid", None) or getattr(np, "trapz")
+        ibs = float(trapz_fn(bs_vals, h_arr) / (h_arr[-1] - h_arr[0]))
     else:
         ibs = float(np.mean(bs_vals)) if bs_vals else float("nan")
     return out, ibs
