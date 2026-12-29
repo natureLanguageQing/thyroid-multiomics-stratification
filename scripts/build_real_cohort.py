@@ -14,6 +14,7 @@ Designed to run on GitHub Actions (ubuntu-latest) without filling local disk:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 import gzip
 import io
 import json
@@ -97,60 +98,38 @@ def query_gdc_file_table(extra_filters: list[dict], primary_tumor_only: bool = T
     return df
 
 
-def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_retries: int = 6):
-    """Stream GDC /data tar.gz batches with exponential backoff retries on transient disconnects."""
-    n_batches = (len(file_ids) + batch_size - 1) // batch_size
-    for i in range(0, len(file_ids), batch_size):
-        chunk = file_ids[i : i + batch_size]
-        b_idx = i // batch_size + 1
-        print(f"  [GDC batch {b_idx}/{n_batches}] {len(chunk)} files", flush=True)
+def _fetch_single_gdc_file(fid: str, max_retries: int = 6) -> Tuple[str, bytes]:
+    """Download one open-access GDC file directly via GET /data/<fid> (avoids flaky tar bundler)."""
+    url = f"{GDC_DATA}/{fid}"
+    last_err: Exception | None = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            r = requests.get(url, timeout=(20, 120))
+            r.raise_for_status()
+            data = r.content
+            if not data:
+                raise EOFError("Empty response body")
+            # Validate gzip integrity immediately if gzipped (e.g. MAF)
+            if data[:2] == b"\x1f\x8b":
+                gzip.decompress(data)
+            return fid, data
+        except Exception as exc:
+            last_err = exc
+            time.sleep(min(2 * attempt, 15))
+    raise RuntimeError(f"GDC file {fid} failed after {max_retries} attempts: {last_err}")
 
-        extracted: List[Tuple[str, bytes]] | None = None
-        last_err: Exception | None = None
-        for attempt in range(1, max_retries + 1):
-            try:
-                with requests.post(GDC_DATA, json={"ids": chunk}, stream=True, timeout=(30, 300)) as resp:
-                    resp.raise_for_status()
-                    parts = []
-                    for blk in resp.iter_content(chunk_size=1024 * 1024):
-                        if blk:
-                            parts.append(blk)
-                    content = b"".join(parts)
 
-                buf = io.BytesIO(content)
-                if len(chunk) == 1 and content[:2] != b"\x1f\x8b":
-                    extracted = [(chunk[0], content)]
-                else:
-                    try:
-                        items: List[Tuple[str, bytes]] = []
-                        with tarfile.open(fileobj=buf, mode="r:*") as tf:
-                            for mem in tf.getmembers():
-                                if not mem.isfile() or mem.name.endswith("MANIFEST.txt"):
-                                    continue
-                                fobj = tf.extractfile(mem)
-                                if fobj is None:
-                                    continue
-                                fid = mem.name.split("/")[0]
-                                items.append((fid, fobj.read()))
-                        if not items:
-                            raise EOFError("Empty GDC tar archive")
-                        extracted = items
-                    except tarfile.ReadError:
-                        if len(chunk) == 1:
-                            extracted = [(chunk[0], content)]
-                        else:
-                            raise
-                break
-            except Exception as exc:
-                last_err = exc
-                wait = min(5 * attempt, 30)
-                print(f"    [WARN] GDC batch {b_idx} attempt {attempt}/{max_retries} failed ({exc}); retrying in {wait}s...", flush=True)
-                time.sleep(wait)
-
-        if extracted is None:
-            raise RuntimeError(f"GDC batch {b_idx} failed after {max_retries} attempts: {last_err}")
-
-        for fid, raw_bytes in extracted:
+def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_retries: int = 6, max_workers: int = 8):
+    """Concurrently fetch GDC files via direct GET /data/<file_id> with per-file retries."""
+    total = len(file_ids)
+    done = 0
+    with ThreadPoolExecutor(max_workers=max_workers) as pool:
+        futs = {pool.submit(_fetch_single_gdc_file, fid, max_retries): fid for fid in file_ids}
+        for fut in as_completed(futs):
+            fid, raw_bytes = fut.result()
+            done += 1
+            if done % 100 == 0 or done == total:
+                print(f"  [GDC GET] {done}/{total} files downloaded", flush=True)
             yield fid, io.BytesIO(raw_bytes)
 
 
