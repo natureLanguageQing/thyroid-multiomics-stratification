@@ -1,0 +1,26 @@
+{
+  "n_patients": 504,
+  "pfi_events": 52,
+  "pfi_event_rate": 0.1032,
+  "lnm_valid": 454,
+  "lnm_pos": 224,
+  "modality_observed_counts": {
+    "rna": 504,
+    "cnv": 489,
+    "snv": 487,
+    "scrna_state": 504
+  },
+  "modality_dims": {
+    "rna": 4003,
+    "cnv": 4003,
+    "snv": 119,
+    "scrna_state": 19
+  },
+  "n_pathways": 99,
+  "scrna_bridge": {
+    "gse193581_states_kept": 8,
+    "gse193581_signature_genes": 359,
+    "scrna_feature_dim": 19
+  },
+  "npz_size_mb": 7.02
+}
