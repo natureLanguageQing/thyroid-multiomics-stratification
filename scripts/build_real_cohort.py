@@ -105,7 +105,7 @@ def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_r
         b_idx = i // batch_size + 1
         print(f"  [GDC batch {b_idx}/{n_batches}] {len(chunk)} files", flush=True)
 
-        content: bytes | None = None
+        extracted: List[Tuple[str, bytes]] | None = None
         last_err: Exception | None = None
         for attempt in range(1, max_retries + 1):
             try:
@@ -116,6 +116,30 @@ def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_r
                         if blk:
                             parts.append(blk)
                     content = b"".join(parts)
+
+                buf = io.BytesIO(content)
+                if len(chunk) == 1 and content[:2] != b"\x1f\x8b":
+                    extracted = [(chunk[0], content)]
+                else:
+                    try:
+                        items: List[Tuple[str, bytes]] = []
+                        with tarfile.open(fileobj=buf, mode="r:*") as tf:
+                            for mem in tf.getmembers():
+                                if not mem.isfile() or mem.name.endswith("MANIFEST.txt"):
+                                    continue
+                                fobj = tf.extractfile(mem)
+                                if fobj is None:
+                                    continue
+                                fid = mem.name.split("/")[0]
+                                items.append((fid, fobj.read()))
+                        if not items:
+                            raise EOFError("Empty GDC tar archive")
+                        extracted = items
+                    except tarfile.ReadError:
+                        if len(chunk) == 1:
+                            extracted = [(chunk[0], content)]
+                        else:
+                            raise
                 break
             except Exception as exc:
                 last_err = exc
@@ -123,27 +147,11 @@ def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_r
                 print(f"    [WARN] GDC batch {b_idx} attempt {attempt}/{max_retries} failed ({exc}); retrying in {wait}s...", flush=True)
                 time.sleep(wait)
 
-        if content is None:
+        if extracted is None:
             raise RuntimeError(f"GDC batch {b_idx} failed after {max_retries} attempts: {last_err}")
 
-        buf = io.BytesIO(content)
-        if len(chunk) == 1 and content[:2] != b"\x1f\x8b":
-            yield chunk[0], buf
-            continue
-        try:
-            with tarfile.open(fileobj=buf, mode="r:*") as tf:
-                for mem in tf.getmembers():
-                    if not mem.isfile() or mem.name.endswith("MANIFEST.txt"):
-                        continue
-                    fobj = tf.extractfile(mem)
-                    if fobj is None:
-                        continue
-                    # GDC tarball layout: <file_id>/<file_name>
-                    fid = mem.name.split("/")[0]
-                    yield fid, io.BytesIO(fobj.read())
-        except tarfile.ReadError:
-            buf.seek(0)
-            yield chunk[0], buf
+        for fid, raw_bytes in extracted:
+            yield fid, io.BytesIO(raw_bytes)
 
 
 def fetch_tcga_rnaseq_log2_tpm(top_genes_keep: int = 6000) -> Tuple[pd.DataFrame, pd.DataFrame]:
