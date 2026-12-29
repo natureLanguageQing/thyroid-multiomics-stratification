@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import gc
 import gzip
 import io
 import json
@@ -339,23 +340,48 @@ def build_gse193581_scrna_bridge(
             if sub_ann.empty:
                 continue
             raw_gz = fobj.read()
-            df_umi = pd.read_csv(io.BytesIO(gzip.decompress(raw_gz)), sep="\t", index_col=0)
-            # Match barcodes (either bare barcode or prefixed with sample_id_)
-            col_to_state: Dict[str, str] = {}
+            # Read header first to map matching annotated barcodes, then stream chunks in float32 (low RAM!)
+            with gzip.open(io.BytesIO(raw_gz), "rt", encoding="utf-8", errors="replace") as gz_hdr:
+                header_cols = gz_hdr.readline().rstrip("\n").split("\t")
             ann_map = sub_ann["state_label"].to_dict()
-            for col in df_umi.columns:
-                if col in ann_map:
-                    col_to_state[col] = ann_map[col]
-                elif f"{sample_id}_{col}" in ann_map:
-                    col_to_state[col] = ann_map[f"{sample_id}_{col}"]
+            col_to_state: Dict[str, str] = {}
+            for col in header_cols:
+                c_clean = col.strip().strip('"')
+                if c_clean in ann_map:
+                    col_to_state[c_clean] = ann_map[c_clean]
+                elif f"{sample_id}_{c_clean}" in ann_map:
+                    col_to_state[c_clean] = ann_map[f"{sample_id}_{c_clean}"]
             if not col_to_state:
                 continue
-            shared_g = [g for g in df_umi.index if g in bulk_genes]
-            sub_umi = df_umi.loc[shared_g, list(col_to_state.keys())]
-            # Library-size normalize each cell to 1e4 (CP10K) before averaging
-            lib = np.maximum(sub_umi.sum(axis=0).to_numpy(dtype=np.float64), 1.0)
-            cp10k = sub_umi.to_numpy(dtype=np.float64) * (1e4 / lib[None, :])
-            cp_df = pd.DataFrame(cp10k, index=shared_g, columns=sub_umi.columns)
+
+            matched_cols = list(col_to_state.keys())
+            # Pass 1: accumulate per-cell library sizes across chunks (genes x matched_cols)
+            lib = np.zeros(len(matched_cols), dtype=np.float64)
+            filtered_chunks = []
+            for chunk in pd.read_csv(
+                io.BytesIO(gzip.decompress(raw_gz)),
+                sep="\t",
+                index_col=0,
+                usecols=lambda c: c == header_cols[0] or c.strip().strip('"') in col_to_state,
+                chunksize=2500,
+            ):
+                chunk.columns = [c.strip().strip('"') for c in chunk.columns]
+                chunk = chunk[matched_cols]
+                vals = chunk.to_numpy(dtype=np.float32, copy=False)
+                lib += vals.sum(axis=0, dtype=np.float64)
+                keep_g = chunk.index.isin(bulk_genes)
+                if keep_g.any():
+                    filtered_chunks.append(chunk.loc[keep_g].astype(np.float32))
+            del raw_gz
+            if not filtered_chunks:
+                continue
+            sub_umi = pd.concat(filtered_chunks, axis=0)
+            del filtered_chunks
+            lib = np.maximum(lib, 1.0)
+            scale = (1e4 / lib).astype(np.float32)
+            vals_scaled = sub_umi.to_numpy(dtype=np.float32, copy=True) * scale[None, :]
+            cp_df = pd.DataFrame(vals_scaled, index=sub_umi.index, columns=matched_cols)
+            del sub_umi, vals_scaled
             for st in sorted(set(col_to_state.values())):
                 cols_st = [c for c, s in col_to_state.items() if s == st]
                 vec = cp_df[cols_st].sum(axis=1)
@@ -365,6 +391,8 @@ def build_gse193581_scrna_bridge(
                 else:
                     state_sums[st] = state_sums[st].add(vec, fill_value=0.0)
                     state_counts[st] += len(cols_st)
+            del cp_df
+            gc.collect()
 
     # Clean up raw tar immediately to save runner disk
     tar_path.unlink(missing_ok=True)
