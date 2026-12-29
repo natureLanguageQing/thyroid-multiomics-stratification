@@ -98,39 +98,46 @@ def query_gdc_file_table(extra_filters: list[dict], primary_tumor_only: bool = T
     return df
 
 
-def _fetch_single_gdc_file(fid: str, max_retries: int = 6) -> Tuple[str, bytes]:
-    """Download one open-access GDC file directly via GET /data/<fid> (avoids flaky tar bundler)."""
+def _fetch_single_gdc_file(fid: str, max_retries: int = 8) -> Tuple[str, bytes | None]:
+    """Download one open-access GDC file via GET /data/<fid> with polite backoff."""
     url = f"{GDC_DATA}/{fid}"
+    headers = {"User-Agent": "thca-multiomics-research/0.1", "Connection": "close"}
     last_err: Exception | None = None
     for attempt in range(1, max_retries + 1):
         try:
-            r = requests.get(url, timeout=(20, 120))
+            r = requests.get(url, headers=headers, timeout=(25, 120))
             r.raise_for_status()
             data = r.content
             if not data:
                 raise EOFError("Empty response body")
-            # Validate gzip integrity immediately if gzipped (e.g. MAF)
             if data[:2] == b"\x1f\x8b":
                 gzip.decompress(data)
             return fid, data
         except Exception as exc:
             last_err = exc
-            time.sleep(min(2 * attempt, 15))
-    raise RuntimeError(f"GDC file {fid} failed after {max_retries} attempts: {last_err}")
+            time.sleep(min(3 * attempt, 25))
+    print(f"  [WARN] Skipping GDC file {fid} after {max_retries} attempts: {last_err}", flush=True)
+    return fid, None
 
 
-def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_retries: int = 6, max_workers: int = 8):
-    """Concurrently fetch GDC files via direct GET /data/<file_id> with per-file retries."""
+def iter_gdc_downloaded_members(file_ids: List[str], batch_size: int = 20, max_retries: int = 8, max_workers: int = 3):
+    """Concurrently fetch GDC files with polite concurrency (3 workers) and <5% skip tolerance."""
     total = len(file_ids)
     done = 0
+    failed = 0
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
         futs = {pool.submit(_fetch_single_gdc_file, fid, max_retries): fid for fid in file_ids}
         for fut in as_completed(futs):
             fid, raw_bytes = fut.result()
             done += 1
+            if raw_bytes is None:
+                failed += 1
+                continue
             if done % 100 == 0 or done == total:
-                print(f"  [GDC GET] {done}/{total} files downloaded", flush=True)
+                print(f"  [GDC GET] {done}/{total} files processed (failed={failed})", flush=True)
             yield fid, io.BytesIO(raw_bytes)
+    if failed > max(5, int(0.05 * total)):
+        raise RuntimeError(f"Too many GDC downloads failed: {failed}/{total}")
 
 
 def fetch_tcga_rnaseq_log2_tpm(top_genes_keep: int = 6000) -> Tuple[pd.DataFrame, pd.DataFrame]:
