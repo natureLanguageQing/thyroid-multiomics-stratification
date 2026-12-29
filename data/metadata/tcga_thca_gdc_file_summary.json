@@ -1,0 +1,159 @@
+{
+  "rnaseq_star_counts": {
+    "file_count": 572,
+    "unique_cases": 505,
+    "total_size_mb": 2313.89,
+    "total_size_gb": 2.2597,
+    "formats": {
+      "TSV": 572
+    },
+    "workflows": {
+      "STAR - Counts": 572
+    },
+    "sample_types": {
+      "Solid Tissue Normal": 59,
+      "Primary Tumor": 505,
+      "Metastatic": 8
+    }
+  },
+  "cnv_gene_level": {
+    "file_count": 1493,
+    "unique_cases": 504,
+    "total_size_mb": 4901.38,
+    "total_size_gb": 4.7865,
+    "formats": {
+      "TSV": 1493
+    },
+    "workflows": {
+      "ABSOLUTE LiftOver": 482,
+      "ASCAT2": 505,
+      "ASCAT3": 493,
+      "AscatNGS": 13
+    },
+    "sample_types": {
+      "Primary Tumor": 1478,
+      "Solid Tissue Normal": 141,
+      "Blood Derived Normal": 870,
+      "Metastatic": 15
+    }
+  },
+  "cnv_masked_segment": {
+    "file_count": 1025,
+    "unique_cases": 505,
+    "total_size_mb": 4.15,
+    "total_size_gb": 0.004,
+    "formats": {
+      "TXT": 1025
+    },
+    "workflows": {
+      "DNAcopy": 1025
+    },
+    "sample_types": {
+      "Blood Derived Normal": 417,
+      "Primary Tumor": 505,
+      "Solid Tissue Normal": 96,
+      "Metastatic": 7
+    }
+  },
+  "cnv_ascat_allele": {
+    "file_count": 1011,
+    "unique_cases": 501,
+    "total_size_mb": 4.43,
+    "total_size_gb": 0.0043,
+    "formats": {
+      "TXT": 1011
+    },
+    "workflows": {
+      "ASCAT3": 493,
+      "ASCAT2": 505,
+      "AscatNGS": 13
+    },
+    "sample_types": {
+      "Primary Tumor": 1003,
+      "Blood Derived Normal": 870,
+      "Solid Tissue Normal": 141,
+      "Metastatic": 8
+    }
+  },
+  "snv_masked_maf": {
+    "file_count": 498,
+    "unique_cases": 490,
+    "total_size_mb": 3.01,
+    "total_size_gb": 0.0029,
+    "formats": {
+      "MAF": 498
+    },
+    "workflows": {
+      "Aliquot Ensemble Somatic Variant Merging and Masking": 498
+    },
+    "sample_types": {
+      "Blood Derived Normal": 433,
+      "Primary Tumor": 490,
+      "Solid Tissue Normal": 65,
+      "Metastatic": 8
+    }
+  },
+  "methylation_beta": {
+    "file_count": 571,
+    "unique_cases": 507,
+    "total_size_mb": 7173.96,
+    "total_size_gb": 7.0058,
+    "formats": {
+      "TXT": 571
+    },
+    "workflows": {
+      "SeSAMe Methylation Beta Estimation": 571
+    },
+    "sample_types": {
+      "Primary Tumor": 507,
+      "Solid Tissue Normal": 56,
+      "Metastatic": 8
+    }
+  },
+  "mirna_isoform": {
+    "file_count": 573,
+    "unique_cases": 506,
+    "total_size_mb": 27.51,
+    "total_size_gb": 0.0269,
+    "formats": {
+      "TXT": 573
+    },
+    "workflows": {
+      "BCGSC miRNA Profiling": 573
+    },
+    "sample_types": {
+      "Primary Tumor": 506,
+      "Solid Tissue Normal": 59,
+      "Metastatic": 8
+    }
+  },
+  "rppa_protein": {
+    "file_count": 381,
+    "unique_cases": 377,
+    "total_size_mb": 8.01,
+    "total_size_gb": 0.0078,
+    "formats": {
+      "TSV": 381
+    },
+    "workflows": {
+      "N/A": 381
+    },
+    "sample_types": {
+      "Primary Tumor": 379,
+      "Metastatic": 2
+    }
+  },
+  "clinical_bcr_xml": {
+    "file_count": 507,
+    "unique_cases": 507,
+    "total_size_mb": 25.09,
+    "total_size_gb": 0.0245,
+    "formats": {
+      "BCR XML": 507
+    },
+    "workflows": {
+      "N/A": 507
+    },
+    "sample_types": {}
+  }
+}

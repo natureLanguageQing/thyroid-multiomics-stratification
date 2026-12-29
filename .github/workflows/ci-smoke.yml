@@ -1,0 +1,28 @@
+name: CI Smoke Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install core dependencies (CPU PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            numpy pandas scipy scikit-learn torch networkx requests PyYAML
+      - name: Run unit & synthetic pipeline smoke tests
+        run: |
+          python tests/test_pipeline_smoke.py
+          python scripts/run_baseline.py --exp-config configs/experiments/baseline_cox_lasso.yaml --synthetic --n-repeats 1 --out-dir outputs/ci_smoke
+          python scripts/run_baseline.py --exp-config configs/experiments/pathway_transformer.yaml --synthetic --n-repeats 1 --epochs 5 --out-dir outputs/ci_smoke
+          python scripts/run_baseline.py --exp-config configs/experiments/pathway_gnn.yaml --synthetic --n-repeats 1 --epochs 5 --out-dir outputs/ci_smoke
+          python scripts/evaluate.py outputs/ci_smoke/pathway_transformer_oof.npz

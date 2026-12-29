@@ -1,0 +1,508 @@
+patient_id,age,gender,race,primary_diagnosis,pathologic_stage,pathologic_t,pathologic_n,pathologic_m,lnm_label,os_event,os_time,gdc_pfi_event_proxy,gdc_pfi_time_proxy,has_followup_prog_flag
+TCGA-DJ-A3UV,18,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,1466,0,1466,0
+TCGA-EL-A3CS,62,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N0,M0,0.0,1,1385,1,1385,0
+TCGA-BJ-A0ZF,54,,white,"Follicular carcinoma, minimally invasive",Stage II,T2,N0,M0,0.0,0,1217,1,735,1
+TCGA-FK-A3SD,61,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,32,0,32,0
+TCGA-DE-A0XZ,65,,white,"Papillary adenocarcinoma, NOS",Stage III,T1,N1a,M0,1.0,0,1090,0,1090,1
+TCGA-DJ-A3V6,54,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,M0,0.0,0,818,0,818,0
+TCGA-E3-A3E5,57,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1b,MX,1.0,0,1215,0,1215,0
+TCGA-EL-A3CY,28,,white,"Papillary adenocarcinoma, NOS",Stage I,TX,N1b,M0,1.0,0,127,0,127,0
+TCGA-EM-A3AQ,85,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,904,0,904,0
+TCGA-J8-A4HW,59,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1,M0,1.0,0,79,0,79,0
+TCGA-DJ-A3UW,50,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1812,0,1812,0
+TCGA-EL-A3D0,61,,white,"Papillary adenocarcinoma, NOS",Stage III,T4,N1b,M0,1.0,0,4254,0,4254,1
+TCGA-BJ-A291,56,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,696,0,696,0
+TCGA-J8-A3NZ,52,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,524,0,524,0
+TCGA-L6-A4ET,49,,white,"Papillary carcinoma, follicular variant",Stage IVC,T3,NX,M1,,0,664,0,664,1
+TCGA-EL-A3D5,44,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,1737,0,1737,0
+TCGA-DJ-A3V4,60,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,1294,0,1294,0
+TCGA-BJ-A290,70,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,919,1,329,1
+TCGA-ET-A3BO,44,,white,"Papillary carcinoma, columnar cell",Stage I,T3,N1a,MX,1.0,0,1533,0,1533,0
+TCGA-DJ-A3UU,49,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,713,0,713,0
+TCGA-ET-A3BV,47,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,MX,1.0,0,2294,1,1204,1
+TCGA-DJ-A1QH,57,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,1293,0,1293,0
+TCGA-EL-A3H2,58,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,MX,0.0,1,1019,1,1019,0
+TCGA-EL-A4K6,75,,white,"Papillary adenocarcinoma, NOS",Stage IV,T4,N1,MX,1.0,0,1343,1,874,1
+TCGA-EL-A4K4,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,1623,0,1623,1
+TCGA-EL-A3N3,53,,white,"Papillary adenocarcinoma, NOS",Stage II,T3,NX,M0,,0,5423,0,5423,0
+TCGA-FY-A4B3,51,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,MX,1.0,0,427,0,427,0
+TCGA-J8-A3YF,83,,white,"Papillary adenocarcinoma, NOS",Stage III,T1,N1,M0,1.0,0,751,0,751,0
+TCGA-EL-A3CW,87,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,M0,1.0,1,938,1,938,0
+TCGA-FY-A3NP,69,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,M0,0.0,0,491,0,491,0
+TCGA-DJ-A3UY,32,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1091,0,1091,0
+TCGA-E8-A419,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,774,0,774,0
+TCGA-J8-A3O2,39,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,342,0,342,0
+TCGA-EM-A2CO,77,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,184,0,184,0
+TCGA-EL-A3ZM,60,,Unknown,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1,M0,1.0,0,1096,0,1096,0
+TCGA-BJ-A190,55,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,MX,0.0,0,626,0,626,0
+TCGA-DJ-A3V8,28,,white,"Papillary carcinoma, columnar cell",Stage I,T3,N1b,M0,1.0,0,647,0,647,0
+TCGA-FE-A3PB,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,2590,0,2590,0
+TCGA-DJ-A2Q9,65,,white,"Papillary carcinoma, columnar cell",Stage III,T1b,N1a,M0,1.0,0,1092,0,1092,0
+TCGA-CE-A482,27,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1,N1,M0,1.0,0,325,0,325,0
+TCGA-DE-A3KN,49,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,831,0,831,0
+TCGA-EM-A2OW,37,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,NX,MX,,0,1227,0,1227,0
+TCGA-BJ-A28W,32,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,344,0,344,0
+TCGA-EM-A3AL,45,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,430,0,430,0
+TCGA-FE-A3PC,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,MX,1.0,0,2606,0,2606,0
+TCGA-BJ-A18Z,58,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,MX,1.0,0,1263,0,1263,0
+TCGA-EM-A4FK,33,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,649,0,649,0
+TCGA-E8-A432,57,,asian,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,931,1,720,1
+TCGA-EL-A3GO,31,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1973,1,6,1
+TCGA-ET-A25I,37,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,2485,0,2485,0
+TCGA-BJ-A4O8,47,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,591,0,591,0
+TCGA-EM-A3SZ,42,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,MX,0.0,0,389,0,389,0
+TCGA-DJ-A3UZ,70,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,1246,0,1246,0
+TCGA-BJ-A0ZE,63,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,509,0,509,0
+TCGA-BJ-A18Y,29,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,1563,0,1563,0
+TCGA-DJ-A2Q5,51,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,M0,1.0,0,1140,0,1140,0
+TCGA-DJ-A2Q3,61,,asian,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,1224,0,1224,0
+TCGA-DJ-A2Q6,38,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1b,M0,1.0,0,1109,0,1109,0
+TCGA-FK-A3SE,31,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,670,0,670,0
+TCGA-CE-A3MD,31,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,389,0,389,0
+TCGA-FY-A2QD,61,,black or african american,"Papillary adenocarcinoma, NOS",,T1,N0,,0.0,0,38,0,38,0
+TCGA-ET-A39J,23,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,3227,0,3227,0
+TCGA-EL-A3T7,47,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1256,0,1256,0
+TCGA-ET-A3DP,43,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,2877,0,2877,0
+TCGA-EM-A3AO,61,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,MX,1.0,0,1354,0,1354,0
+TCGA-DJ-A3VB,52,,Unknown,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,697,0,697,0
+TCGA-EL-A4KI,63,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,727,1,265,1
+TCGA-EM-A1YB,73,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,592,0,592,0
+TCGA-BJ-A2N9,42,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,623,1,225,1
+TCGA-EL-A4KD,41,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,1326,0,1326,0
+TCGA-DJ-A2QC,70,,not reported,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1215,0,1215,0
+TCGA-L6-A4EU,58,,black or african american,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,289,0,289,0
+TCGA-EM-A2OZ,66,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,1033,0,1033,0
+TCGA-DJ-A4V4,48,,white,"Papillary carcinoma, columnar cell",Stage I,T1a,N0,M0,0.0,0,481,0,481,0
+TCGA-EL-A3D6,51,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1b,M0,1.0,0,3296,0,3296,0
+TCGA-EM-A4FF,40,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1,MX,1.0,0,2573,1,1785,1
+TCGA-EM-A2CR,46,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,415,0,415,0
+TCGA-BJ-A45G,48,,white,"Papillary carcinoma, follicular variant",Stage III,T2,N1,M0,1.0,0,725,0,725,0
+TCGA-EL-A3CM,64,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1b,M0,1.0,1,813,1,813,0
+TCGA-EM-A2P2,46,,not reported,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,526,0,526,0
+TCGA-EM-A1CW,39,,not reported,"Papillary carcinoma, follicular variant",Stage I,T3,N0,MX,0.0,0,549,0,549,0
+TCGA-EL-A3D1,39,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,2997,0,2997,0
+TCGA-KS-A41J,28,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,477,0,477,0
+TCGA-H2-A3RI,29,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,MX,0.0,0,335,1,279,1
+TCGA-EL-A3GS,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,1989,0,1989,0
+TCGA-EM-A3OA,55,,Unknown,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,822,0,822,0
+TCGA-EM-A3FP,71,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,529,0,529,0
+TCGA-ET-A25O,35,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,1986,0,1986,0
+TCGA-MK-A4N9,41,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,919,0,919,0
+TCGA-QD-A8IV,50,,black or african american,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,MX,1.0,0,392,0,392,0
+TCGA-EL-A3CR,78,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1b,M0,1.0,1,233,1,233,0
+TCGA-EM-A22J,56,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,441,0,441,0
+TCGA-DJ-A4UR,36,,asian,"Papillary carcinoma, follicular variant",Stage II,T3,N1b,M1,1.0,0,1058,1,113,1
+TCGA-DJ-A3UP,38,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T2,N0,M0,0.0,0,499,0,499,0
+TCGA-DJ-A3UR,51,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N1a,M0,1.0,0,1105,0,1105,0
+TCGA-EL-A3ZG,15,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,2724,0,2724,0
+TCGA-FY-A3BL,29,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,NX,M0,,0,621,0,621,0
+TCGA-FY-A3R8,62,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,NX,MX,,0,477,0,477,0
+TCGA-DJ-A3VA,39,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1a,M0,1.0,0,755,0,755,0
+TCGA-EM-A1CT,76,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,553,0,553,0
+TCGA-ET-A3BS,42,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,176,0,176,0
+TCGA-ET-A4KQ,45,,white,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,955,0,955,0
+TCGA-ET-A40S,62,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,MX,0.0,0,1223,0,1223,0
+TCGA-J8-A3YE,31,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,847,0,847,0
+TCGA-EM-A2CM,62,,not reported,"Carcinoma, NOS",Stage III,T3,N0,MX,0.0,0,1253,0,1253,0
+TCGA-EM-A2P3,47,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,NX,MX,,0,444,0,444,0
+TCGA-EM-A3FR,55,,not reported,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,MX,1.0,0,457,0,457,0
+TCGA-EL-A3GW,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1527,0,1527,0
+TCGA-ET-A40T,26,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,1140,0,1140,0
+TCGA-DJ-A3VL,38,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,N0,M0,0.0,0,713,0,713,0
+TCGA-DJ-A2PR,27,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,M0,1.0,0,835,0,835,0
+TCGA-BJ-A2N7,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,559,0,559,0
+TCGA-DJ-A3V9,50,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,M0,1.0,0,623,0,623,0
+TCGA-DE-A4MD,71,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,764,1,267,1
+TCGA-FY-A3I4,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,542,0,542,0
+TCGA-EL-A3GZ,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,4258,0,4258,0
+TCGA-ET-A39O,39,,white,"Papillary carcinoma, columnar cell",Stage I,T1,N0,MX,0.0,0,3059,0,3059,0
+TCGA-FY-A3YR,64,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,MX,1.0,0,528,0,528,0
+TCGA-BJ-A0Z3,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,497,0,497,0
+TCGA-EM-A2OY,46,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,983,0,983,0
+TCGA-EL-A3TA,42,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,2035,0,2035,0
+TCGA-EL-A3N2,24,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,902,0,902,0
+TCGA-DJ-A3UM,45,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,944,0,944,0
+TCGA-DJ-A1QM,42,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,N0,M0,0.0,0,183,0,183,0
+TCGA-DJ-A2PO,54,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,M0,0.0,0,243,0,243,0
+TCGA-ET-A39I,83,,white,"Papillary carcinoma, follicular variant",Stage I,T1,NX,MX,,1,1011,1,1011,0
+TCGA-L6-A4EQ,47,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,M0,1.0,0,1228,0,1228,0
+TCGA-DJ-A3UO,63,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,957,0,957,0
+TCGA-EM-A3O6,54,,Unknown,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,458,0,458,0
+TCGA-EM-A3AJ,39,,not reported,"Papillary carcinoma, follicular variant",Stage I,T3,N1a,MX,1.0,0,941,0,941,0
+TCGA-FE-A3PD,17,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,2396,0,2396,0
+TCGA-DJ-A2PT,70,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,1181,0,1181,0
+TCGA-EM-A2CJ,49,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,NX,MX,,0,1447,0,1447,0
+TCGA-IM-A3EB,32,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,1488,0,1488,0
+TCGA-BJ-A0ZB,66,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,122,0,122,0
+TCGA-DJ-A3VD,32,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1a,M0,1.0,0,1238,0,1238,0
+TCGA-DJ-A1QE,61,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,4134,0,4134,0
+TCGA-IM-A3U3,55,,white,"Papillary carcinoma, columnar cell",Stage I,T1b,N0,MX,0.0,0,514,0,514,0
+TCGA-EL-A3ZO,79,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1,M0,1.0,0,2211,0,2211,0
+TCGA-MK-A4N6,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,1098,0,1098,0
+TCGA-EL-A4JZ,55,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,1856,0,1856,0
+TCGA-EL-A3GU,72,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1,M0,1.0,0,4137,1,544,1
+TCGA-CE-A3ME,51,,asian,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,379,0,379,0
+TCGA-FY-A40L,55,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1b,MX,1.0,0,726,0,726,0
+TCGA-FE-A238,36,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,MX,0.0,0,1215,1,431,1
+TCGA-ET-A3DW,64,,asian,"Papillary carcinoma, columnar cell",Stage III,T2,N1,MX,1.0,0,752,0,752,0
+TCGA-KS-A4I7,61,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,987,0,987,0
+TCGA-ET-A25L,52,,white,"Papillary carcinoma, columnar cell",Stage IVA,T3,N1b,MX,1.0,0,1721,0,1721,0
+TCGA-FY-A40N,55,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,N0,MX,0.0,0,579,0,579,0
+TCGA-DJ-A3VE,50,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,577,0,577,0
+TCGA-EL-A3CN,47,,white,"Papillary adenocarcinoma, NOS",Stage II,T3,N0,M0,0.0,0,4731,0,4731,0
+TCGA-4C-A93U,74,,black or african american,"Papillary carcinoma, NOS",Stage IVA,T4a,N1b,M0,1.0,0,129,0,129,0
+TCGA-EM-A3AK,62,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,477,0,477,0
+TCGA-EL-A3ZL,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1,M0,1.0,0,1895,0,1895,0
+TCGA-KS-A41L,39,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,M0,0.0,0,3463,0,3463,0
+TCGA-DJ-A2Q1,44,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1b,M0,1.0,0,1148,0,1148,0
+TCGA-EL-A3CT,78,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1a,M0,1.0,1,1854,1,1854,0
+TCGA-DJ-A1QL,70,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,M0,0.0,0,535,0,535,0
+TCGA-BJ-A0ZA,67,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,574,0,574,0
+TCGA-H2-A26U,54,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,517,0,517,0
+TCGA-CE-A484,37,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,378,0,378,0
+TCGA-DJ-A3VJ,22,,white,Nonencapsulated sclerosing carcinoma,Stage I,T3,N1a,M0,1.0,0,1108,0,1108,0
+TCGA-E8-A242,56,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,950,0,950,0
+TCGA-FE-A233,18,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,751,1,567,1
+TCGA-BJ-A45D,36,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,M0,0.0,0,331,0,331,0
+TCGA-EL-A3GQ,72,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,M0,0.0,0,1528,0,1528,0
+TCGA-EL-A4JW,38,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,1056,0,1056,0
+TCGA-KS-A4I5,49,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,M0,1.0,0,567,0,567,0
+TCGA-EL-A3GV,65,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,1532,0,1532,0
+TCGA-EM-A4FU,35,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T3,NX,MX,,0,1840,1,781,1
+TCGA-EL-A3ZP,19,,white,"Papillary adenocarcinoma, NOS",Stage I,T4,N1,M0,1.0,0,1992,0,1992,0
+TCGA-ET-A2MY,72,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T1b,NX,MX,,0,1787,0,1787,0
+TCGA-BJ-A28R,38,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,1282,0,1282,0
+TCGA-DJ-A2PQ,26,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,M0,1.0,0,1077,0,1077,0
+TCGA-FY-A3TY,61,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,709,0,709,0
+TCGA-EL-A3MW,55,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,3305,0,3305,0
+TCGA-EM-A2OV,64,,asian,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,674,0,674,0
+TCGA-E8-A434,56,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,M0,0.0,0,953,0,953,0
+TCGA-J8-A3O0,38,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,M0,0.0,0,1313,0,1313,0
+TCGA-MK-A4N7,20,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,987,0,987,0
+TCGA-FY-A3WA,52,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,NX,MX,,0,519,0,519,0
+TCGA-ET-A2MX,27,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,2689,0,2689,0
+TCGA-E8-A3X7,57,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N0,M0,0.0,0,951,0,951,0
+TCGA-BJ-A28S,79,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,640,0,640,0
+TCGA-E8-A2JQ,18,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,M0,1.0,0,356,0,356,0
+TCGA-E3-A3E0,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,MX,0.0,0,2019,0,2019,0
+TCGA-EL-A3MZ,66,,white,"Papillary adenocarcinoma, NOS",Stage III,T4,N1,MX,1.0,1,1597,1,1597,0
+TCGA-ET-A3DS,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,2033,0,2033,0
+TCGA-EL-A3D4,62,,black or african american,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,2116,0,2116,0
+TCGA-ET-A3DQ,43,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,MX,0.0,0,2581,0,2581,0
+TCGA-BJ-A0Z2,57,,black or african american,"Follicular adenocarcinoma, NOS",Stage IVC,T2,N0,M1,0.0,0,1514,1,158,1
+TCGA-DJ-A2PV,53,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,973,0,973,0
+TCGA-J8-A42S,45,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,MX,1.0,0,75,0,75,0
+TCGA-KS-A4I3,41,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,1329,0,1329,0
+TCGA-EL-A3H8,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,4577,0,4577,0
+TCGA-EM-A4FV,64,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,744,0,744,0
+TCGA-J8-A3O1,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,827,0,827,0
+TCGA-DJ-A3V3,57,,asian,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,931,0,931,0
+TCGA-EL-A3CV,40,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,1154,0,1154,0
+TCGA-FE-A239,82,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,1,1023,1,933,1
+TCGA-DJ-A1QF,61,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,931,0,931,0
+TCGA-BJ-A3PR,69,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,M0,0.0,0,1107,0,1107,0
+TCGA-EM-A3AI,67,,white,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,685,0,685,0
+TCGA-EL-A3CO,88,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1b,M0,1.0,1,726,1,726,0
+TCGA-EM-A3SU,43,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,911,0,911,0
+TCGA-BJ-A45J,39,,white,"Papillary carcinoma, columnar cell",Stage I,T1a,N1a,M0,1.0,0,658,0,658,0
+TCGA-DJ-A4V0,36,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1081,0,1081,0
+TCGA-ET-A40Q,38,,white,"Papillary carcinoma, columnar cell",Stage I,T3,N1b,MX,1.0,0,1407,1,218,1
+TCGA-ET-A39K,48,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,MX,1.0,0,3267,1,711,1
+TCGA-DJ-A3US,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,998,0,998,0
+TCGA-H2-A3RH,41,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,379,0,379,0
+TCGA-DJ-A3UX,46,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,345,0,345,0
+TCGA-BJ-A0ZG,80,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,M0,0.0,0,775,0,775,0
+TCGA-DJ-A2PP,47,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,M0,0.0,0,930,0,930,0
+TCGA-EL-A4K2,43,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,928,0,928,0
+TCGA-DE-A4M8,61,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1,M0,1.0,0,564,0,564,0
+TCGA-EL-A4K0,54,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,944,0,944,0
+TCGA-E8-A44K,50,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,943,0,943,0
+TCGA-ET-A25R,51,,white,"Papillary carcinoma, columnar cell",Stage III,T3,NX,MX,,0,1930,0,1930,0
+TCGA-EM-A1YC,71,,not reported,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,2391,0,2391,0
+TCGA-BJ-A3F0,64,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,424,0,424,0
+TCGA-DJ-A13T,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1709,0,1709,0
+TCGA-DJ-A3VF,60,,white,"Papillary carcinoma, columnar cell",Stage IVA,T3,N1b,M0,1.0,0,292,0,292,0
+TCGA-ET-A3DO,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,3552,1,570,1
+TCGA-BJ-A28T,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1a,M0,1.0,0,1081,0,1081,0
+TCGA-EM-A3FK,30,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1b,MX,1.0,0,723,0,723,0
+TCGA-BJ-A0Z5,58,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,448,0,448,0
+TCGA-EL-A4K1,68,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1,M0,1.0,0,1046,0,1046,0
+TCGA-EM-A22L,33,,not reported,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,318,0,318,0
+TCGA-EM-A3AP,31,,not reported,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,254,0,254,0
+TCGA-FE-A3PA,16,,white,"Papillary carcinoma, follicular variant",Stage II,T4,N0,M1,0.0,0,3235,0,3235,1
+TCGA-ET-A25P,24,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,559,0,559,0
+TCGA-EM-A4FM,59,,Unknown,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,MX,1.0,0,162,0,162,0
+TCGA-DJ-A2PU,52,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1033,0,1033,0
+TCGA-DJ-A4UT,32,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,M0,0.0,0,823,0,823,0
+TCGA-EM-A3SX,28,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,908,0,908,0
+TCGA-EL-A3ZH,42,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,2773,0,2773,0
+TCGA-EL-A3GY,40,,white,"Papillary adenocarcinoma, NOS",Stage II,T1,N1,M1,1.0,0,3076,0,3076,0
+TCGA-DJ-A2QA,56,,asian,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,1020,0,1020,0
+TCGA-DO-A1JZ,23,,black or african american,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,1670,0,1670,0
+TCGA-EL-A3GR,31,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,NX,M0,,0,3501,0,3501,0
+TCGA-DJ-A3VI,52,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,M0,1.0,0,95,0,95,0
+TCGA-FE-A230,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,2173,1,526,1
+TCGA-EM-A3FO,40,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,MX,0.0,0,532,0,532,0
+TCGA-EM-A22P,64,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,1256,0,1256,0
+TCGA-BJ-A28X,32,,white,"Papillary carcinoma, columnar cell",Stage I,T3,N1a,M0,1.0,0,942,0,942,1
+TCGA-FY-A3NN,48,,not reported,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,MX,1.0,0,0,0,0,0
+TCGA-E8-A437,57,,white,"Papillary adenocarcinoma, NOS",Stage I,TX,NX,M0,,0,1213,0,1213,0
+TCGA-ET-A3DV,68,,white,"Papillary carcinoma, follicular variant",Stage II,T3,N0,MX,0.0,0,5068,0,5068,0
+TCGA-DJ-A3VM,68,,white,"Papillary carcinoma, follicular variant",Stage II,T2,N0,M0,0.0,0,840,0,840,0
+TCGA-BJ-A192,54,,white,Oxyphilic adenocarcinoma,Stage III,T3,NX,M0,,0,1349,0,1349,0
+TCGA-EL-A3ZN,28,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,1614,0,1614,0
+TCGA-DJ-A2QB,53,,asian,"Papillary carcinoma, follicular variant",Stage IVA,T3,N1b,M0,1.0,0,1070,0,1070,0
+TCGA-DJ-A1QN,42,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1295,0,1295,0
+TCGA-DO-A1K0,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,MX,1.0,0,655,1,577,1
+TCGA-ET-A2N0,51,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,MX,1.0,0,1600,0,1600,0
+TCGA-DJ-A3V0,56,,Unknown,"Papillary carcinoma, columnar cell",Stage IVA,T4a,N1b,M0,1.0,0,1125,0,1125,0
+TCGA-MK-A84Z,74,,black or african american,"Papillary carcinoma, follicular variant",Stage III,T3,NX,MX,,0,728,0,728,0
+TCGA-FY-A3R7,50,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,MX,1.0,0,495,0,495,0
+TCGA-DJ-A13M,28,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,1484,0,1484,0
+TCGA-DE-A7U5,36,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,84,0,84,0
+TCGA-BJ-A28V,80,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,987,0,987,0
+TCGA-BJ-A3EZ,51,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,487,0,487,0
+TCGA-E8-A414,45,,asian,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,958,0,958,0
+TCGA-DJ-A3VG,40,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,1085,0,1085,0
+TCGA-ET-A3DU,21,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1a,MX,1.0,0,1911,0,1911,0
+TCGA-BJ-A191,49,,white,"Papillary carcinoma, columnar cell",Stage I,T1b,N0,M0,0.0,0,147,0,147,0
+TCGA-ET-A40R,24,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N1a,MX,1.0,0,1350,0,1350,0
+TCGA-DE-A0Y3,60,,asian,"Papillary adenocarcinoma, NOS",Stage IVC,T4a,N1b,M1,1.0,0,1526,1,30,1
+TCGA-DJ-A4UP,15,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1b,M0,1.0,0,916,0,916,0
+TCGA-E8-A415,39,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1a,N1b,M0,1.0,0,944,0,944,0
+TCGA-H2-A2K9,25,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,659,0,659,0
+TCGA-BJ-A45I,51,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,M0,0.0,0,470,0,470,1
+TCGA-DJ-A4UQ,60,,asian,Nonencapsulated sclerosing carcinoma,Stage IVA,T3,N1b,M0,1.0,0,1005,0,1005,0
+TCGA-EM-A22N,68,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,324,0,324,0
+TCGA-EM-A2CL,31,,not reported,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,401,0,401,0
+TCGA-FE-A235,26,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,MX,1.0,0,3571,0,3571,0
+TCGA-DJ-A13L,85,,white,"Papillary carcinoma, columnar cell",Stage I,T1b,N0,M0,0.0,0,303,0,303,0
+TCGA-EM-A2CT,20,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,1474,0,1474,0
+TCGA-BJ-A3PT,51,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,709,0,709,0
+TCGA-EM-A3O3,83,,Unknown,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,MX,1.0,0,441,0,441,0
+TCGA-EL-A3CZ,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1a,M0,1.0,0,2418,1,1426,1
+TCGA-EM-A3FJ,24,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1a,N1b,MX,1.0,0,850,0,850,0
+TCGA-J8-A4HY,68,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1b,MX,1.0,0,6,0,6,0
+TCGA-EM-A4G1,26,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,416,0,416,0
+TCGA-CE-A481,41,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,346,0,346,0
+TCGA-DJ-A13P,52,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,5150,0,5150,0
+TCGA-ET-A3BW,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,1419,0,1419,0
+TCGA-DJ-A1QG,62,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,1368,0,1368,0
+TCGA-E8-A44M,23,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,917,0,917,0
+TCGA-BJ-A4O9,51,,white,"Papillary carcinoma, follicular variant",Stage II,T2,N0,M0,0.0,0,714,0,714,0
+TCGA-EM-A2CP,26,,not reported,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,91,0,91,0
+TCGA-ET-A25K,36,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,2142,0,2142,0
+TCGA-ET-A39L,20,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,MX,0.0,0,3299,0,3299,0
+TCGA-EM-A3FL,63,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,NX,MX,,0,1441,0,1441,0
+TCGA-FE-A236,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,MX,1.0,0,2031,0,2031,0
+TCGA-IM-A3ED,58,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,1442,0,1442,0
+TCGA-EL-A3ZQ,78,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1862,0,1862,0
+TCGA-KS-A4IB,41,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,2577,0,2577,0
+TCGA-EM-A3O9,40,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T3,N0,MX,0.0,0,281,0,281,0
+TCGA-DJ-A2PW,65,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,1060,0,1060,0
+TCGA-EL-A3CP,50,,black or african american,"Papillary carcinoma, follicular variant",,T1,NX,M0,,0,4831,0,4831,0
+TCGA-EM-A3ST,62,,Unknown,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,1182,1,966,1
+TCGA-E8-A413,38,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,912,0,912,0
+TCGA-DJ-A3UQ,45,,asian,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,595,0,595,0
+TCGA-DJ-A3UK,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1123,0,1123,0
+TCGA-IM-A4EB,37,,white,Nonencapsulated sclerosing carcinoma,Stage I,T3,N1b,MX,1.0,0,780,0,780,0
+TCGA-ET-A3BT,60,,white,"Papillary carcinoma, columnar cell",Stage IVA,T2,N1b,MX,1.0,0,2665,1,267,1
+TCGA-EL-A3H3,19,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,1319,0,1319,0
+TCGA-FY-A3R9,66,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,N0,MX,0.0,0,504,0,504,0
+TCGA-DJ-A1QD,20,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,M0,1.0,0,1462,0,1462,0
+TCGA-DJ-A4V2,38,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,95,0,95,0
+TCGA-EM-A3O7,46,,Unknown,"Papillary adenocarcinoma, NOS",Stage III,T3,NX,MX,,0,223,0,223,0
+TCGA-EL-A4K7,74,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1,M0,1.0,0,1251,0,1251,0
+TCGA-BJ-A45E,46,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,M0,0.0,0,639,0,639,0
+TCGA-DJ-A1QI,63,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,455,0,455,0
+TCGA-EL-A4KG,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,739,0,739,0
+TCGA-DJ-A13X,51,,not reported,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,253,0,253,0
+TCGA-DJ-A13W,45,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,1593,0,1593,0
+TCGA-ET-A3BN,33,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,859,0,859,0
+TCGA-BJ-A45F,59,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,105,0,105,0
+TCGA-EL-A3ZK,41,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,1575,0,1575,0
+TCGA-EL-A3GP,70,,black or african american,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,1506,0,1506,0
+TCGA-ET-A2N4,53,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,81,0,81,0
+TCGA-EM-A22K,46,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,479,0,479,0
+TCGA-DJ-A13R,50,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,565,0,565,0
+TCGA-ET-A39S,27,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,1676,0,1676,0
+TCGA-E8-A436,53,,asian,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,M0,1.0,0,455,0,455,0
+TCGA-EL-A3H5,57,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4,N1,M0,1.0,0,2542,0,2542,0
+TCGA-E3-A3DY,37,,white,"Papillary carcinoma, follicular variant",Stage I,T3,N1a,M0,1.0,0,2815,0,2815,0
+TCGA-ET-A39P,73,,black or african american,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,2900,0,2900,0
+TCGA-EL-A3H4,46,,black or african american,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1,M0,1.0,0,1512,0,1512,0
+TCGA-ET-A3BU,28,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1a,MX,1.0,0,2367,0,2367,0
+TCGA-EM-A4FO,72,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,802,0,802,0
+TCGA-EM-A4FH,69,,Unknown,"Papillary carcinoma, follicular variant",Stage III,T3,NX,MX,,0,892,0,892,0
+TCGA-ET-A25G,56,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,MX,0.0,0,2492,0,2492,0
+TCGA-EM-A2CN,62,,not reported,"Papillary carcinoma, follicular variant",Stage IVC,T3,N0,M1,0.0,0,715,0,715,1
+TCGA-IM-A420,39,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,250,0,250,0
+TCGA-E8-A433,25,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,951,0,951,0
+TCGA-FK-A3SH,50,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,MX,1.0,0,1463,0,1463,0
+TCGA-FE-A234,26,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,MX,1.0,0,2075,1,483,1
+TCGA-BJ-A3PU,52,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,567,1,174,1
+TCGA-FY-A3ON,20,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,MX,1.0,0,595,0,595,0
+TCGA-KS-A4IC,45,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,M0,1.0,0,1073,0,1073,0
+TCGA-EM-A1YE,47,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,1645,0,1645,0
+TCGA-J8-A3YD,47,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,M0,1.0,0,968,0,968,0
+TCGA-ET-A2N1,47,,asian,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,MX,1.0,0,1653,0,1653,0
+TCGA-EM-A1CU,31,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,M0,1.0,0,636,0,636,0
+TCGA-BJ-A2P4,29,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,390,0,390,0
+TCGA-DE-A4MB,79,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,352,0,352,0
+TCGA-EM-A1CS,55,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,817,0,817,0
+TCGA-ET-A2MZ,39,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,1133,0,1133,0
+TCGA-ET-A39M,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,2582,0,2582,0
+TCGA-EL-A3MX,66,,white,"Papillary adenocarcinoma, NOS",Stage IVC,T4,N1,M1,1.0,1,1753,1,1708,1
+TCGA-EM-A4FQ,42,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T2,N1,MX,1.0,0,683,0,683,0
+TCGA-FY-A3I5,64,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,238,0,238,0
+TCGA-E8-A418,75,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N0,M0,0.0,0,92,0,92,0
+TCGA-ET-A25N,28,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,1928,0,1928,0
+TCGA-KS-A4I9,46,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,2658,0,2658,0
+TCGA-EM-A22I,52,,not reported,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,448,0,448,0
+TCGA-IM-A41Y,42,,white,Nonencapsulated sclerosing carcinoma,Stage I,T3,N1a,MX,1.0,0,664,0,664,0
+TCGA-E3-A3E2,34,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N1a,MX,1.0,0,1922,0,1922,0
+TCGA-EM-A1YA,74,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,NX,MX,,0,602,0,602,0
+TCGA-DJ-A2Q4,53,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,M0,1.0,0,1032,0,1032,0
+TCGA-FY-A3RA,21,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,MX,,0,550,0,550,0
+TCGA-E8-A438,23,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1019,0,1019,0
+TCGA-DJ-A1QO,69,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,M0,0.0,0,1442,0,1442,0
+TCGA-EM-A3FN,42,,not reported,"Papillary carcinoma, follicular variant",Stage I,T3,N0,MX,0.0,0,367,0,367,0
+TCGA-E3-A3DZ,55,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,1436,0,1436,0
+TCGA-BJ-A0YZ,65,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,754,0,754,0
+TCGA-ET-A3BQ,27,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,MX,0.0,0,2331,0,2331,0
+TCGA-FY-A3NM,48,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,MX,0.0,0,885,0,885,0
+TCGA-FY-A4B4,62,,white,"Papillary adenocarcinoma, NOS",Stage III,T1b,N1a,MX,1.0,0,657,0,657,0
+TCGA-EM-A4FN,49,,Unknown,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,802,0,802,0
+TCGA-DJ-A2PZ,63,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,256,0,256,0
+TCGA-FE-A232,44,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,NX,MX,,0,2424,0,2424,0
+TCGA-ET-A25J,40,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,2359,0,2359,0
+TCGA-DJ-A2Q8,47,,not reported,"Papillary carcinoma, columnar cell",Stage I,T1a,N0,M0,0.0,0,1189,0,1189,0
+TCGA-BJ-A2NA,77,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,577,1,127,1
+TCGA-E3-A3E3,49,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1595,1,445,1
+TCGA-EL-A4KH,36,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,823,0,823,0
+TCGA-EL-A3CL,70,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,NX,M0,,1,963,1,963,0
+TCGA-EL-A3T3,63,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,4017,0,4017,0
+TCGA-EL-A3H7,36,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,4228,0,4228,0
+TCGA-EM-A3AN,36,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1b,MX,1.0,0,1006,0,1006,0
+TCGA-EL-A3ZT,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,1808,0,1808,0
+TCGA-DJ-A2PN,70,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,307,0,307,0
+TCGA-BJ-A0ZC,55,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,352,0,352,0
+TCGA-EM-A2CU,47,,not reported,"Papillary carcinoma, follicular variant",Stage III,T2,N1a,MX,1.0,0,400,0,400,0
+TCGA-DJ-A3UN,51,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,986,0,986,0
+TCGA-EL-A4JX,31,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,MX,0.0,0,1398,0,1398,0
+TCGA-DJ-A2PY,46,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N1a,M0,1.0,0,267,0,267,0
+TCGA-EM-A22O,75,,asian,"Papillary adenocarcinoma, NOS",Stage IVA,T4a,N1a,MX,1.0,0,1344,0,1344,0
+TCGA-FE-A23A,27,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,MX,0.0,0,2489,0,2489,0
+TCGA-DE-A0Y2,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,M0,1.0,0,658,0,658,0
+TCGA-FY-A4B0,76,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,NX,MX,,0,420,0,420,0
+TCGA-EM-A3FQ,19,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,MX,1.0,0,492,0,492,0
+TCGA-BJ-A28Z,46,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,337,0,337,0
+TCGA-DJ-A13O,56,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1161,0,1161,0
+TCGA-EM-A2CK,28,,not reported,"Papillary carcinoma, follicular variant",Stage I,T2,N1b,MX,1.0,0,544,0,544,0
+TCGA-DJ-A4UL,68,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,939,0,939,0
+TCGA-FK-A3S3,43,,black or african american,"Papillary carcinoma, follicular variant",Stage I,T3,N1b,MX,1.0,0,2162,0,2162,0
+TCGA-FE-A22Z,61,,white,"Papillary carcinoma, follicular variant",Stage IVA,T4a,N1,MX,1.0,0,2243,1,1215,1
+TCGA-ET-A39T,55,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,MX,0.0,0,2987,0,2987,0
+TCGA-DJ-A2Q7,52,,asian,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,M0,1.0,0,1068,0,1068,0
+TCGA-DJ-A3V2,44,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,M0,1.0,0,615,0,615,0
+TCGA-ET-A40P,32,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,1338,0,1338,0
+TCGA-DJ-A3V5,76,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,M0,0.0,0,584,0,584,0
+TCGA-FK-A4UB,51,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,MX,1.0,0,3531,0,3531,1
+TCGA-FE-A237,19,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,MX,1.0,0,3431,1,492,1
+TCGA-ET-A2N5,46,,black or african american,"Papillary carcinoma, follicular variant",Stage III,T3,NX,MX,,0,2460,0,2460,0
+TCGA-GE-A2C6,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,381,0,381,0
+TCGA-FY-A3W9,66,,white,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,658,0,658,0
+TCGA-DE-A69K,58,,black or african american,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,434,1,434,1
+TCGA-ET-A25M,33,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,MX,1.0,0,1831,0,1831,0
+TCGA-EM-A2P0,33,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,535,0,535,0
+TCGA-H2-A421,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1a,M0,1.0,0,610,0,610,0
+TCGA-CE-A483,34,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,457,0,457,0
+TCGA-FY-A76V,54,,black or african american,"Papillary adenocarcinoma, NOS",Stage II,T2,NX,MX,,0,51,0,51,0
+TCGA-DO-A2HM,49,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,71,0,71,0
+TCGA-IM-A3U2,89,,white,"Papillary carcinoma, columnar cell",Stage IVA,T3,N1b,MX,1.0,0,190,0,190,0
+TCGA-FK-A3SG,21,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,28,0,28,0
+TCGA-EM-A22Q,36,,not reported,"Papillary carcinoma, follicular variant",Stage I,T3,N0,MX,0.0,0,433,0,433,0
+TCGA-EL-A3GX,41,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,4494,1,439,1
+TCGA-DE-A4MC,43,,american indian or alaska native,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,913,1,332,1
+TCGA-EL-A3T0,45,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1,M0,1.0,0,4335,0,4335,0
+TCGA-DE-A4M9,28,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,M0,,0,573,0,573,0
+TCGA-BJ-A0ZH,52,,white,"Papillary carcinoma, columnar cell",Stage IVA,T2,N1b,MX,1.0,0,460,0,460,0
+TCGA-E8-A416,51,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,952,0,952,0
+TCGA-DJ-A4V5,55,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,M0,1.0,0,1076,0,1076,0
+TCGA-BJ-A0Z9,57,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,MX,0.0,0,1257,0,1257,0
+TCGA-ET-A39N,35,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,NX,MX,,0,3751,0,3751,0
+TCGA-E3-A3E1,46,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,0,2449,0,2449,0
+TCGA-BJ-A0ZJ,36,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,M0,1.0,0,1280,0,1280,0
+TCGA-FK-A3SB,28,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,125,0,125,0
+TCGA-KS-A4ID,55,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,M0,0.0,0,1011,0,1011,0
+TCGA-DE-A4MA,52,,black or african american,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,916,0,916,0
+TCGA-EL-A4K9,68,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1455,0,1455,0
+TCGA-ET-A3BX,24,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,MX,1.0,0,1596,0,1596,0
+TCGA-EL-A3T9,69,,white,"Papillary adenocarcinoma, NOS",Stage IV,T4,N1,MX,1.0,1,174,1,174,0
+TCGA-EM-A1YD,53,,not reported,"Papillary carcinoma, follicular variant",Stage II,T2,N0,MX,0.0,0,1734,0,1734,0
+TCGA-EL-A3T2,55,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1,M0,1.0,0,988,1,903,1
+TCGA-FY-A40K,46,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N0,MX,0.0,0,461,0,461,0
+TCGA-DJ-A13S,19,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,265,0,265,0
+TCGA-DJ-A2Q0,57,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1045,0,1045,0
+TCGA-DJ-A13U,60,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,1590,0,1590,0
+TCGA-BJ-A45K,33,,white,"Papillary carcinoma, follicular variant",Stage I,T2,N0,M0,0.0,0,705,0,705,0
+TCGA-EM-A3OB,33,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T2,N0,MX,0.0,0,1176,0,1176,0
+TCGA-EL-A3H1,66,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,M0,0.0,1,1500,1,1500,0
+TCGA-EM-A4FR,28,,Unknown,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,MX,1.0,0,655,0,655,0
+TCGA-KS-A41F,37,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,4367,0,4367,0
+TCGA-DJ-A3V7,44,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,M0,0.0,0,706,0,706,0
+TCGA-H2-A422,40,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,MX,0.0,0,566,0,566,0
+TCGA-EM-A3FM,57,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,MX,1.0,0,639,1,514,1
+TCGA-EL-A3T6,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,2988,0,2988,0
+TCGA-FY-A3R6,57,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T2,N1b,MX,1.0,0,423,0,423,0
+TCGA-EM-A22M,52,,asian,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,442,0,442,0
+TCGA-IM-A41Z,37,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,946,0,946,0
+TCGA-EL-A3CX,22,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,3243,0,3243,0
+TCGA-E8-A417,38,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,M0,1.0,0,938,0,938,0
+TCGA-ET-A3BP,34,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,2406,0,2406,0
+TCGA-DJ-A3VK,63,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,753,0,753,0
+TCGA-EM-A3SY,36,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T1b,NX,MX,,0,411,0,411,0
+TCGA-EL-A3ZR,46,,white,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,M0,0.0,0,1830,0,1830,0
+TCGA-DJ-A4UW,34,,asian,"Papillary carcinoma, columnar cell",Stage I,T1a,N1b,M0,1.0,0,819,0,819,0
+TCGA-EM-A3O8,33,,Unknown,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,MX,0.0,0,381,0,381,0
+TCGA-EL-A3T1,38,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,3941,0,3941,0
+TCGA-E8-A2EA,52,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,1085,0,1085,0
+TCGA-EL-A3T8,36,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,3269,0,3269,0
+TCGA-EM-A2OX,46,,not reported,"Papillary adenocarcinoma, NOS",Stage IVA,T1b,N1b,MX,1.0,0,600,0,600,0
+TCGA-DJ-A13V,21,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,M0,1.0,0,1313,0,1313,0
+TCGA-DJ-A1QQ,43,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N0,M0,0.0,0,534,0,534,0
+TCGA-ET-A39R,24,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,2863,0,2863,0
+TCGA-J8-A3YG,54,,white,"Papillary adenocarcinoma, NOS",Stage III,T2,N1a,M0,1.0,0,678,0,678,0
+TCGA-CE-A485,32,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,385,0,385,0
+TCGA-EM-A2P1,33,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T2,N1b,MX,1.0,0,531,1,363,1
+TCGA-L6-A4EP,41,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1016,0,1016,0
+TCGA-DJ-A3UT,43,,white,"Papillary carcinoma, follicular variant",Stage I,T1a,N0,M0,0.0,0,1105,0,1105,0
+TCGA-ET-A2N3,34,,white,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,2535,0,2535,0
+TCGA-DE-A69J,34,,black or african american,"Papillary adenocarcinoma, NOS",Stage I,T2,NX,M0,,0,447,0,447,0
+TCGA-DJ-A2PS,40,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1a,M0,1.0,0,797,0,797,0
+TCGA-ET-A3DT,23,,white,"Papillary adenocarcinoma, NOS",Stage I,T2,N1a,MX,1.0,0,1330,0,1330,0
+TCGA-DJ-A2Q2,57,,white,"Papillary carcinoma, follicular variant",Stage III,T3,N0,M0,0.0,0,1337,0,1337,0
+TCGA-ET-A3DR,42,,white,"Papillary adenocarcinoma, NOS",Stage I,T1,N1a,MX,1.0,0,2451,0,2451,0
+TCGA-J8-A3YH,39,,white,"Papillary adenocarcinoma, NOS",Stage I,T3,N1b,M0,1.0,0,175,0,175,0
+TCGA-EL-A3TB,47,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N1a,M0,1.0,0,2519,0,2519,0
+TCGA-BJ-A45C,78,,black or african american,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,1,243,1,243,0
+TCGA-CE-A13K,30,,asian,"Papillary adenocarcinoma, NOS",Stage I,T3,N1,M0,1.0,0,385,0,385,0
+TCGA-DJ-A2PX,54,,white,"Papillary carcinoma, follicular variant",Stage I,T1b,N0,M0,0.0,0,881,0,881,0
+TCGA-EL-A3ZS,22,,white,"Papillary adenocarcinoma, NOS",Stage I,T1a,N1,M0,1.0,0,215,0,215,0
+TCGA-EL-A4JV,41,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,1748,0,1748,0
+TCGA-KS-A4I1,37,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N0,M0,0.0,0,812,0,812,0
+TCGA-FE-A231,70,,white,"Papillary adenocarcinoma, NOS",Stage IVA,T3,N1b,MX,1.0,0,961,0,961,0
+TCGA-EM-A3AR,41,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1b,N1a,MX,1.0,0,1133,0,1133,0
+TCGA-EM-A2CQ,40,,not reported,"Papillary carcinoma, follicular variant",Stage I,T1b,N1a,MX,1.0,0,374,0,374,0
+TCGA-BJ-A2N8,30,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,M0,0.0,0,504,0,504,0
+TCGA-BJ-A0Z0,55,,not reported,"Papillary adenocarcinoma, NOS",Stage II,T2,N0,MX,0.0,0,419,0,419,0
+TCGA-FY-A40M,51,,white,"Papillary adenocarcinoma, NOS",Stage I,T1b,N0,MX,0.0,0,684,0,684,0
+TCGA-EL-A3CU,70,,white,"Papillary adenocarcinoma, NOS",Stage III,T1,N1a,M0,1.0,0,4780,0,4780,0
+TCGA-KS-A41I,47,,white,"Papillary carcinoma, follicular variant",Stage I,T1,N0,M0,0.0,0,486,0,486,0
+TCGA-EM-A2CS,51,,not reported,"Papillary carcinoma, oxyphilic cell",Stage IVA,T3,N1b,MX,1.0,0,841,0,841,0
+TCGA-CE-A27D,28,,asian,"Papillary adenocarcinoma, NOS",Stage I,T2,N1,M0,1.0,0,374,0,374,0
+TCGA-ET-A4KN,51,,white,"Papillary carcinoma, columnar cell",Stage III,T3,N0,MX,0.0,0,1009,0,1009,0
+TCGA-EM-A1CV,32,,not reported,"Papillary adenocarcinoma, NOS",Stage I,T1,N0,MX,0.0,0,1475,0,1475,0
+TCGA-EL-A3MY,81,,white,"Papillary adenocarcinoma, NOS",Stage IVC,T4,NX,M1,,1,533,1,533,1
+TCGA-BJ-A45H,45,,white,"Papillary adenocarcinoma, NOS",Stage III,T3,N0,M0,0.0,0,865,0,865,0
+TCGA-DE-A2OL,44,,white,"Papillary carcinoma, follicular variant",Stage I,T2,NX,MX,,0,1145,0,1145,0

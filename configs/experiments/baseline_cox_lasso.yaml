@@ -1,0 +1,10 @@
+experiment_name: baseline_cox_lasso
+model_type: cox_lasso
+task: multitask  # pfi + lnm (trained independently in linear baseline)
+
+hyperparameters:
+  l1_ratio: 0.9
+  alpha_grid: [0.005, 0.01, 0.03, 0.1, 0.3]
+  max_iter: 400
+  lr: 0.05
+  lnm_C_grid: [0.01, 0.05, 0.1, 0.5, 1.0]

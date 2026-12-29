@@ -1,0 +1,17 @@
+experiment_name: pathway_transformer
+model_type: pathway_transformer
+task: multitask
+
+hyperparameters:
+  d_model: 64
+  n_heads: 4
+  n_layers: 2
+  dropout: 0.25
+  modality_dropout_p: 0.15
+  lr: 0.001
+  weight_decay: 0.01
+  batch_size: 64
+  epochs: 40
+  aux_lnm_weight: 0.5
+  aux_dediff_weight: 0.2
+  cox_l2_weight: 0.001

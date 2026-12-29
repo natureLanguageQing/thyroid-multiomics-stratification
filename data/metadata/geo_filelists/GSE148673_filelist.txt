@@ -1,0 +1,15 @@
+#Archive/File	Name	Time	Size	Type
+Archive	GSE148673_RAW.tar	02/13/2021 01:29:32	129505280	TAR
+File	GSM4476485_combined_UMIcount_CellTypes_DCIS1.txt.gz	02/10/2021 11:59:56	6248282	TXT
+File	GSM4476486_combined_UMIcount_CellTypes_TNBC1.txt.gz	02/10/2021 11:59:58	5301321	TXT
+File	GSM4476487_combined_UMIcount_CellTypes_TNBC2.txt.gz	02/10/2021 12:00:01	4732798	TXT
+File	GSM4476488_combined_UMIcount_CellTypes_TNBC3.txt.gz	02/10/2021 12:00:03	3076550	TXT
+File	GSM4476489_combined_UMIcount_CellTypes_TNBC4.txt.gz	02/10/2021 12:00:10	11746400	TXT
+File	GSM4476490_combined_UMIcount_CellTypes_TNBC5.txt.gz	02/10/2021 12:00:17	13977991	TXT
+File	GSM4476491_combined_UMIcount_CellTypes_ATC1.txt.gz	02/10/2021 12:00:21	8365053	TXT
+File	GSM4476492_combined_UMIcount_CellTypes_ATC2.txt.gz	02/10/2021 12:00:30	15254474	TXT
+File	GSM4476493_combined_UMIcount_CellTypes_ATC3.txt.gz	02/10/2021 12:00:35	9208461	TXT
+File	GSM4476494_combined_UMIcount_CellTypes_ATC4.txt.gz	02/10/2021 12:00:39	6801558	TXT
+File	GSM4476495_combined_UMIcount_CellTypes_ATC5.txt.gz	02/10/2021 12:00:50	21403063	TXT
+File	GSM5074416_combined_UMIcount_CellTypes_IDC1.txt.gz	02/10/2021 12:12:24	11592963	TXT
+File	GSM5074417_combined_UMIcount_CellTypes_IDC2.txt.gz	02/10/2021 12:12:33	11777750	TXT

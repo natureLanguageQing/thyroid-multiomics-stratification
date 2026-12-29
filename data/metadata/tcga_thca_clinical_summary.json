@@ -1,0 +1,60 @@
+{
+  "n_cases": 507,
+  "vital_status": {
+    "Alive": 491,
+    "Dead": 16
+  },
+  "has_days_to_death": 16,
+  "has_any_followup_days": 507,
+  "has_days_to_prog_or_recur": 40,
+  "ajcc_pathologic_n": {
+    "Missing": 41,
+    "N0": 222,
+    "N1b": 66,
+    "NX": 47,
+    "N1a": 84,
+    "N1": 47
+  },
+  "ajcc_pathologic_stage": {
+    "Stage I": 265,
+    "Stage IVA": 45,
+    "Missing": 44,
+    "Stage II": 48,
+    "Stage 0a": 1,
+    "Stage III": 100,
+    "Stage IVC": 3,
+    "Stage IV": 1
+  },
+  "primary_diagnosis": {
+    "Malignant lymphoma, non-Hodgkin, NOS": 2,
+    "Papillary adenocarcinoma, NOS": 341,
+    "Follicular carcinoma, minimally invasive": 1,
+    "Not Reported": 4,
+    "Adenocarcinoma, NOS": 5,
+    "Combined small cell carcinoma": 1,
+    "Adenoid cystic carcinoma": 1,
+    "Intraductal carcinoma, noninfiltrating, NOS": 1,
+    "Papillary carcinoma, columnar cell": 32,
+    "Basal cell carcinoma, NOS": 3,
+    "Squamous cell carcinoma, NOS": 1,
+    "Leiomyosarcoma, NOS": 1,
+    "Papillary carcinoma, follicular variant": 102,
+    "Carcinoma, NOS": 1,
+    "Astrocytoma, NOS": 1,
+    "Papillary carcinoma, NOS": 1,
+    "Nonencapsulated sclerosing carcinoma": 4,
+    "Follicular adenocarcinoma, NOS": 1,
+    "Tubular adenocarcinoma": 1,
+    "Oxyphilic adenocarcinoma": 1,
+    "Basaloid squamous cell carcinoma": 1,
+    "Papillary carcinoma, oxyphilic cell": 1
+  },
+  "diagnosis_progression_or_recurrence": {
+    "Missing": 45,
+    "null": 462
+  },
+  "followup_progression_or_recurrence": {
+    "None": 457,
+    "Yes": 50
+  }
+}

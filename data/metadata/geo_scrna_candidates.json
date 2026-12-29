@@ -1,0 +1,260 @@
+{
+  "GSE184362": {
+    "gse": "GSE184362",
+    "title": "Single-cell sequencing of tumor ecosystems in papillary thyroid carcinoma",
+    "status": "Public on Sep 19 2021",
+    "overall_design": "In total, 23 fresh surgical specimens (7 primary tumors, 6 para-tumors, 8 metastatic LNs and 2 subcutaneous metastatic loci) were collected and subjected to scRNA-seq with 10X Genomics. **Submitter declares that the raw data have been deposited in the Genome Sequence Archive (https://ngdc.cncb.ac.cn",
+    "summary": "The tumor ecosystem of papillary thyroid carcinoma (PTC) is poorly characterized. Using single-cell RNA sequencing, we profiled transcriptomes of 158,577 cells from 11 patients\u2019 paratumors, localized/advanced tumors, initially-treated/recurrent lymph nodes and radioactive iodine (RAI)-refractory distant metastases, covering comprehensive clinical courses of PTC.Our study illuminates a comprehensive landscape of PTC ecosystem that suggests potential prognostic and therapeutic implications. Our wo",
+    "n_samples": 23,
+    "pubmed_ids": [
+      "34663816",
+      "36523593",
+      "38609408"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184362/suppl/GSE184362_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE184nnn/GSE184362/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE184362_RAW.tar",
+        "date": "2021-11-14 20:55",
+        "size": "926M"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2021-11-14 20:55",
+        "size": "4.9K"
+      }
+    ],
+    "suppl_total_mb_approx": 926.0
+  },
+  "GSE193581": {
+    "gse": "GSE193581",
+    "title": "Anaplastic Transformation Model in Thyroid Cancer Revealed by Single Cell Lineage and Fate Analysis ",
+    "status": "Public on Apr 14 2023",
+    "overall_design": "scRNA-seq of 10 ATC tumors,7 PTC tumors and 6 adjacent normal thyroid tissues, bulk RNA-seq of 9 ATC cell lines that had been passed as xenografts in mice",
+    "summary": "The deadliest anaplastic thyroid cancer (ATC) often transforms from indolent differentiated thyroid cancer (DTC), however the complex intra-tumor transformation process is poorly understood.  We investigated an anaplastic transformation model by dissecting both cell lineage and cell fate transitions using single cell transcriptomes and genetic alterations data of patients with different subtypes of thyroid cancer. The resulting model started from stress-responsive DTC cells to inflammatory ATC c",
+    "n_samples": 32,
+    "pubmed_ids": [
+      "37053016"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193581/suppl/GSE193581_ATC_cell_line_bulk_count.txt.gz",
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193581/suppl/GSE193581_RAW.tar",
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193581/suppl/GSE193581_celltype_annotation.txt.gz"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE193nnn/GSE193581/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE193581_ATC_cell_line_bulk_count.txt.gz",
+        "date": "2022-04-06 13:29",
+        "size": "949K"
+      },
+      {
+        "name": "GSE193581_RAW.tar",
+        "date": "2023-04-14 17:03",
+        "size": "180M"
+      },
+      {
+        "name": "GSE193581_celltype_annotation.txt.gz",
+        "date": "2022-01-12 21:16",
+        "size": "405K"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2023-04-14 17:03",
+        "size": "1.6K"
+      }
+    ],
+    "suppl_total_mb_approx": 181.32
+  },
+  "GSE232237": {
+    "gse": "GSE232237",
+    "title": "Gene expression profile at single cell level of thyroid cells from thyroid cancer tissues",
+    "status": "Public on Oct 17 2023",
+    "overall_design": "The thyroid cells were obatained from tissues of papillary thyroid cancer and anaplastic thyroid cancer for single-cell RNA sequencing.",
+    "summary": "We performed single-cell RNA sequencing (scRNA-seq) on 3 normal thyroid, 7 papillary thyroid cancer (PTC), and 5 anaplstic thyroid cancer (ATC) cases. We used scRNA-seq to analyze serirne/glycine metabolism in thyroid tumors.",
+    "n_samples": 12,
+    "pubmed_ids": [
+      "38331894"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE232nnn/GSE232237/suppl/GSE232237_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE232nnn/GSE232237/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE232237_RAW.tar",
+        "date": "2023-10-18 00:47",
+        "size": "224M"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2023-10-18 00:47",
+        "size": "891"
+      }
+    ],
+    "suppl_total_mb_approx": 224.0
+  },
+  "GSE148673": {
+    "gse": "GSE148673",
+    "title": "Delineating copy number and clonal substructure in human tumors from single-cell transcriptomes ",
+    "status": "Public on Dec 03 2020",
+    "overall_design": "We calculated single cell copy number profiles and inferred clonal structures of tumor cells from scRNAseq data using COPYKAT.",
+    "summary": "Single-cell transcriptomic analysis is widely used to study human tumors. However it remains challenging to distinguish normal cell types in the tumor microenvironment from malignant cells and to resolve clonal substructure within the tumor.  To address these challenges, we developed an integrative Bayesian segmentation approach called CopyKAT (Copynumber Karyotyping of Aneuploid Tumors) to estimate genomic copy number profiles at an average genomic resolution of 5Mb from read depth in high-thro",
+    "n_samples": 13,
+    "pubmed_ids": [
+      "33462507"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE148nnn/GSE148673/suppl/GSE148673_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE148nnn/GSE148673/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE148673_RAW.tar",
+        "date": "2021-02-13 01:29",
+        "size": "124M"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2021-02-13 01:29",
+        "size": "1.2K"
+      }
+    ],
+    "suppl_total_mb_approx": 124.0
+  },
+  "GSE191288": {
+    "gse": "GSE191288",
+    "title": "Dissecting the transcriptomic landscape of the human papillary thyroid carcinoma by single cell RNA-sequencing",
+    "status": "Public on Apr 13 2022",
+    "overall_design": "To comprehensively elucidate the inter-tumor heterogeneity of bilateral PTC, we employed single-cell RNA sequencing (scRNA-seq) to profile 29,561 cells from 3 pairs of bilateral PTCs and 1 non-tumor thyroid sample. Our integrative analyses revealed great inter-tumor heterogeneity within tumor microe",
+    "summary": "Papillary thyroid carcinoma (PTC) is the most common malignant phenotype of thyroid cancer, with a rapidly increasing number of new cases globally. Multifocality is a common phenomenon in patients with PTC. The tumor microenvironment (TME) plays a pivotal role in cancer progression in papillary thyroid carcinoma (PTC), yet the composition and phenotype of cells within TME in bilateral PTCs are poorly understood.",
+    "n_samples": 7,
+    "pubmed_ids": [
+      "35515000"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191288/suppl/GSE191288_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191288/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE191288_RAW.tar",
+        "date": "2022-04-14 17:40",
+        "size": "154M"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2022-04-14 17:40",
+        "size": "478"
+      }
+    ],
+    "suppl_total_mb_approx": 154.0
+  },
+  "GSE210347": {
+    "gse": "GSE210347",
+    "title": "Pan-cancer single-cell analysis reveals the heterogeneity and plasticity of cancer-associated fibroblasts in the tumor microenvironment",
+    "status": "Public on Aug 07 2022",
+    "overall_design": "In total, we included 232 single cell transcriptome samples (normal = 31; adjacent = 54; tumor = 148) from 12 articles for pancancer's analysis. Of these, 31 GSM samples were derived from GSE134355; 11 GSM samples were related to GSE141445; 49 samples were derived from the ArrayExpress database at E",
+    "summary": "Cancer-associated fibroblasts (CAFs) are the dominant components of stroma in the tumor microenvironment (TME), and they influence cancer hallmarks by interacting with other TME components. However, the heterogeneity and dynamics of CAFs have not been systematically characterized across different cancer types. Here, we performed pan-cancer analysis on 226 samples from 164 donors across 10 types of solid cancers to profile the TME at single-cell resolution. The activation trajectory of fibroblast",
+    "n_samples": 0,
+    "pubmed_ids": [
+      "36333338",
+      "38812546"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210347/suppl/GSE210347_counts.Rds.gz",
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210347/suppl/GSE210347_meta.txt.gz",
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210347/suppl/GSE210347_sample_information.txt.gz",
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210347/suppl/GSE210347_study_metadata.xls.gz"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE210nnn/GSE210347/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE210347_counts.Rds.gz",
+        "date": "2022-12-08 10:08",
+        "size": "2.4G"
+      },
+      {
+        "name": "GSE210347_meta.txt.gz",
+        "date": "2022-12-08 10:08",
+        "size": "18M"
+      },
+      {
+        "name": "GSE210347_sample_information.txt.gz",
+        "date": "2022-08-02 14:03",
+        "size": "632"
+      },
+      {
+        "name": "GSE210347_study_metadata.xls.gz",
+        "date": "2022-08-02 14:03",
+        "size": "40K"
+      }
+    ],
+    "suppl_total_mb_approx": 2475.64
+  },
+  "GSE250521": {
+    "gse": "GSE250521",
+    "title": "A Spatially Resolved Transcriptome Landscape during Thyroid Cancer Progression",
+    "status": "Public on Feb 16 2025",
+    "overall_design": "Specimens collected for single-cell transcriptomics and spatial transcriptomics were from twelves thyroid cancer patients undergoing surgery at Fudan University Shanghai Cancer Center. All the patients signed informed consent before sample collection. In total, 4 para-tumors (N), 4 early thyroid can",
+    "summary": "Thyroid cancer ranks as the ninth most common cancer type in terms of incidence worldwide. Furthermore, the global incidence of thyroid cancer has been on the rise over the past decades.Spatial transcriptomics technology systematically profiles gene expression across tissue space by combing high-throughput RNA sequencing and imaging techniques. The applications of ST have revealed high-resolution spatial architecture and cellular crosstalk in many tumor types, advancing the discovery of new targ",
+    "n_samples": 25,
+    "pubmed_ids": [],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250521/suppl/GSE250521_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE250nnn/GSE250521/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE250521_RAW.tar",
+        "date": "2025-02-17 00:16",
+        "size": "1.2G"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2025-02-17 00:16",
+        "size": "9.6K"
+      }
+    ],
+    "suppl_total_mb_approx": 1228.81
+  },
+  "GSE158291": {
+    "gse": "GSE158291",
+    "title": "Single-cell transcriptomic landscape reveals the differences in cell differentiation and immune microenvironment of papillary thyroid carcinoma between male and female patients",
+    "status": "Public on Dec 31 2020",
+    "overall_design": "Single cell RNA sequencing of  PTC tissue from 14 patients (3 for nodular goiter, 7 for female PTC patients, 4 for male PTC patients).",
+    "summary": "Objective: Papillary thyroid carcinoma (PTC) is the main pathological type of thyroid carcinoma (TC), whose incidence and prognosis are related to the gender of patients. We focused on the differences of cell clusters and immune microenvironment induced by gender in PTC. Methods: We collected tissues from nodular goiter, male PTC patients and female PTC patients respectively, performed single-cell RNA sequencing (scRNA-seq) based on BD Rhapsody and characterized the first single-cell transcripto",
+    "n_samples": 3,
+    "pubmed_ids": [
+      "33588924"
+    ],
+    "relation": [],
+    "suppl_urls": [
+      "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158291/suppl/GSE158291_RAW.tar"
+    ],
+    "suppl_dir_url": "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE158nnn/GSE158291/suppl/",
+    "suppl_files": [
+      {
+        "name": "GSE158291_RAW.tar",
+        "date": "2024-02-01 11:32",
+        "size": "249M"
+      },
+      {
+        "name": "filelist.txt",
+        "date": "2024-02-01 11:32",
+        "size": "351"
+      }
+    ],
+    "suppl_total_mb_approx": 249.0
+  }
+}

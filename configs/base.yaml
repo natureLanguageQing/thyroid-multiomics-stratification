@@ -1,0 +1,61 @@
+project_name: thca-multiomics-stratification
+seed: 42
+device: auto  # auto | mps | cpu | cuda
+
+paths:
+  metadata_dir: data/metadata
+  raw_dir: data/raw
+  processed_dir: data/processed
+  output_dir: outputs
+
+cohort:
+  tcga_project: TCGA-THCA
+  primary_tumor_only: true
+  exclude_non_ptc_optional: false
+  modalities:
+    - rna
+    - cnv
+    - snv
+    - scrna_state
+  clinical_covariates:
+    - age
+    - gender
+    - pathologic_t
+    - pathologic_stage
+
+endpoints:
+  # Primary survival endpoint: PFI (Progression-Free Interval, harmonized per Liu et al. Cell 2018)
+  # OS only has 16 deaths / 507 cases in TCGA-THCA -> DO NOT use as primary endpoint.
+  primary_survival: pfi
+  primary_classification: lnm  # pathologic N0 (n=231) vs N1/N1a/N1b (n=226), excluding NX (n=50)
+  secondary_regression: tds_dediff  # 16-gene TDS / scRNA ATC-PTC dedifferentiation trajectory score
+  eval_horizons_days: [365, 1095, 1825]  # 1-year, 3-year, 5-year
+
+validation:
+  n_outer_folds: 5
+  n_repeats: 3
+  n_inner_folds: 3
+  stratify_by: endpoint_event_and_stage
+  strict_in_fold_preprocessing: true
+
+preprocessing:
+  rna_transform: log2_tpm_plus_1
+  rna_hvg_top_k: 2000
+  cnv_workflow: ASCAT3
+  snv_min_mutation_freq: 0.01
+  scaler: robust_zscore  # fit inside each training fold ONLY
+
+pathway:
+  source: kegg_reactome_hallmark_gmt
+  min_genes_per_pathway: 5
+  max_genes_per_pathway: 300
+  include_thyroid_modules: true  # TDS-16, MAPK/BRAF, PI3K-AKT, p-EMT, One-Carbon, SPP1-CD44, Immune-TLS
+
+scrna_bridge:
+  reference_cohorts:
+    - GSE193581  # Normal + PTC + ATC (181 MB)
+    - GSE232237  # Normal + PTC + ATC (224 MB)
+    - GSE184362  # PTC ecosystem + LNM + distant met (926 MB)
+    - GSE250521  # Spatial Visium + matched scRNA Normal/PTC/LPTC/ATC (1.2 GB)
+  method: signature_ssgsea_or_nnls  # signature_ssgsea_or_nnls | bayesprism_external | scissor_external
+  n_cell_states: 12

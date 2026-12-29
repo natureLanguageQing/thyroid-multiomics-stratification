@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "thca-multiomics-stratification"
+version = "0.1.0"
+description = "Single-cell informed multi-omics integration and risk stratification framework for thyroid carcinoma (TCGA-THCA + GEO scRNA-seq/ST)."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "scikit-learn>=1.4",
+    "torch>=2.2",
+    "networkx>=3.2",
+    "requests>=2.31",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+bio = [
+    "scanpy>=1.10",
+    "anndata>=0.10",
+    "gseapy>=1.1",
+    "h5py>=3.10",
+    "openpyxl>=3.1",
+]
+survival = [
+    "lifelines>=0.29",
+    "scikit-survival>=0.23",
+]
+gnn = [
+    "torch-geometric>=2.5",
+]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

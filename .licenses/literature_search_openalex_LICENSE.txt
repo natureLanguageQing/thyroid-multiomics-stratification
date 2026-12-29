@@ -1,0 +1,4 @@
+OpenAlex Notice
+Notified user on: 2026-12-29
+Terms: https://help.openalex.org/
+Always check the license of retrieved papers for any restrictions.
