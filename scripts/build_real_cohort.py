@@ -469,6 +469,7 @@ def main() -> None:
     parser.add_argument("--out-dir", type=Path, default=ROOT / "data/processed")
     parser.add_argument("--tmp-dir", type=Path, default=ROOT / "data/raw/tmp_build")
     parser.add_argument("--top-rna-genes", type=int, default=4000)
+    parser.add_argument("--max-pathways", type=int, default=100, help="Keep THCA core + all Hallmark + top KEGG up to max.")
     args = parser.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -494,9 +495,19 @@ def main() -> None:
     clin_mat, clin_names, stage_group = encode_clinical_covariates(clin.loc[patient_ids])
 
     gene_sets = fetch_pathway_gmts()
+    # Select balanced, compact pathway set: all THCA core + all Hallmark + top-overlap KEGG up to max_pathways
+    rna_gene_set = {g.upper() for g in feat_names["rna"]}
+    hallmark_sets = {k: v for k, v in gene_sets.items() if k.startswith("HALLMARK_")}
+    kegg_sets = {k: v for k, v in gene_sets.items() if k.startswith("KEGG_")}
+    kegg_ranked = sorted(kegg_sets.keys(), key=lambda k: len(set(kegg_sets[k]) & rna_gene_set), reverse=True)
+    n_kegg_keep = max(0, args.max_pathways - len(hallmark_sets) - 7)
+    selected_sets = dict(hallmark_sets)
+    for k in kegg_ranked[:n_kegg_keep]:
+        selected_sets[k] = kegg_sets[k]
+
     pw_names, pw_masks = build_pathway_masks_from_gene_sets(
         feat_names,
-        gene_sets=gene_sets,
+        gene_sets=selected_sets,
         min_genes=5,
         max_genes=300,
         include_thyroid_core=True,

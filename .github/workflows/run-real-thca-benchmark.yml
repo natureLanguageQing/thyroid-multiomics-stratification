@@ -15,6 +15,10 @@ on:
         description: "Top high-variance protein-coding genes kept from TCGA-THCA RNA-seq"
         required: false
         default: "4000"
+      max_pathways:
+        description: "Pathway cap (THCA core + all Hallmark + top KEGG)"
+        required: false
+        default: "100"
       commit_report:
         description: "Commit lightweight BENCHMARK_REPORT.md & CSV summary back to repo"
         required: false
@@ -25,60 +29,135 @@ permissions:
   contents: write
 
 jobs:
-  real-benchmark:
+  build-cohort:
+    name: Phase 1 — Build Real TCGA-THCA + GSE193581 Cohort
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-
-      - name: Free runner disk space for TCGA/GEO streaming
+      - name: Free runner disk space
         run: |
-          df -h
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/share/swift || true
           df -h
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-
-      - name: Install Python dependencies (CPU PyTorch + openpyxl)
+      - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install --extra-index-url https://download.pytorch.org/whl/cpu \
             numpy pandas scipy scikit-learn torch networkx requests PyYAML openpyxl
-
-      - name: Phase 1 — Download & assemble real TCGA-THCA + GSE193581 cohort
+      - name: Download & assemble real cohort
         run: |
           python scripts/build_real_cohort.py \
             --top-rna-genes "${{ github.event.inputs.top_rna_genes || '4000' }}" \
+            --max-pathways "${{ github.event.inputs.max_pathways || '100' }}" \
             --out-dir data/processed \
             --tmp-dir data/raw/tmp_build
           ls -lh data/processed/
+      - name: Upload assembled cohort artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tcga-thca-real-cohort
+          retention-days: 7
+          path: |
+            data/processed/tcga_thca_real_cohort.npz
+            data/processed/tcga_thca_real_cohort_meta.json
 
-      - name: Phase 2 — Run leak-free 5-fold CV ablation benchmark (6 configs)
+  ablation-matrix:
+    name: "Phase 2 — ${{ matrix.experiment }}"
+    needs: build-cohort
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment:
+          - 01_clinical_plus_scrna_cox
+          - 02_rna_only_cox
+          - 03_multiomics_cox_lasso
+          - 04_pathway_transformer_no_scrna
+          - 05_pathway_transformer_full
+          - 06_pathway_gnn_full
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            numpy pandas scipy scikit-learn torch networkx requests PyYAML
+      - name: Download assembled cohort artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tcga-thca-real-cohort
+          path: data/processed
+      - name: Run 5-fold CV for ${{ matrix.experiment }}
         run: |
           python scripts/run_real_benchmark.py \
             --cohort-npz data/processed/tcga_thca_real_cohort.npz \
             --cohort-meta data/processed/tcga_thca_real_cohort_meta.json \
             --out-dir outputs/real_benchmark \
+            --only "${{ matrix.experiment }}" \
             --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
             --epochs "${{ github.event.inputs.epochs || '35' }}" \
+            --batch-size 128 \
             --device cpu
-          cat outputs/real_benchmark/BENCHMARK_REPORT.md
-
-      - name: Upload real benchmark artifacts (report, CSV, OOF predictions, processed cohort)
+      - name: Upload experiment output
         uses: actions/upload-artifact@v4
         with:
-          name: thca-real-benchmark-run-${{ github.run_number }}
+          name: exp-${{ matrix.experiment }}
+          retention-days: 30
+          path: outputs/real_benchmark/${{ matrix.experiment }}
+
+  aggregate-report:
+    name: Phase 3 — Aggregate Report & Commit Results
+    needs: [build-cohort, ablation-matrix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal dependencies
+        run: pip install numpy pandas scipy scikit-learn torch PyYAML
+      - name: Download cohort metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: tcga-thca-real-cohort
+          path: data/processed
+      - name: Download all experiment outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: exp-*
+          path: outputs/real_benchmark
+          merge-multiple: false
+      - name: Normalize downloaded folder layout & aggregate
+        run: |
+          for d in outputs/real_benchmark/exp-*; do
+            base=$(basename "$d")
+            exp="${base#exp-}"
+            mv "$d" "outputs/real_benchmark/$exp"
+          done
+          python scripts/run_real_benchmark.py \
+            --cohort-meta data/processed/tcga_thca_real_cohort_meta.json \
+            --out-dir outputs/real_benchmark \
+            --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
+            --aggregate-only
+          cat outputs/real_benchmark/BENCHMARK_REPORT.md
+      - name: Upload unified benchmark report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thca-real-benchmark-report-run-${{ github.run_number }}
           retention-days: 30
           path: |
             outputs/real_benchmark/BENCHMARK_REPORT.md
             outputs/real_benchmark/ablation_summary.csv
             outputs/real_benchmark/ablation_summary.json
-            outputs/real_benchmark/*/*_summary.json
-            outputs/real_benchmark/*/*_oof.npz
             data/processed/tcga_thca_real_cohort_meta.json
-
       - name: Commit lightweight benchmark report back to results/
         if: ${{ inputs.commit_report != false }}
         run: |
@@ -90,4 +169,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add results/
-          git diff --staged --quiet || (git commit -m "results: real TCGA-THCA + GSE193581 benchmark (run #${{ github.run_number }})" && git push)
+          git diff --staged --quiet || (git commit -m "results: real TCGA-THCA + GSE193581 parallel benchmark (run #${{ github.run_number }})" && git push)
