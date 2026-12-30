@@ -1,0 +1,80 @@
+{
+  "external_cohorts": {
+    "GSE33630": {
+      "counts": {
+        "Normal": 45,
+        "PTC": 49,
+        "ATC": 11
+      },
+      "kruskal_p": 1.7094161432160983e-15,
+      "pair": "ATC vs PTC",
+      "mannwhitney_p": 2.0674335132753185e-07,
+      "auc_dediff_axis": 0.9925788497217068,
+      "auc_neg_tds16": 0.9888682745825603,
+      "group_medians_dediff": {
+        "Normal": -1.282,
+        "PTC": 0.175,
+        "ATC": 3.934
+      }
+    },
+    "GSE65144": {
+      "counts": {
+        "Normal": 13,
+        "ATC": 12
+      },
+      "kruskal_p": 2.2090496713644825e-05,
+      "pair": "ATC vs Normal",
+      "mannwhitney_p": 1.246435749635566e-05,
+      "auc_dediff_axis": 1.0,
+      "auc_neg_tds16": 1.0,
+      "group_medians_dediff": {
+        "Normal": -1.514,
+        "ATC": 1.599
+      }
+    },
+    "GSE76039": {
+      "counts": {
+        "ATC": 20
+      },
+      "kruskal_p": NaN,
+      "pair": "N/A",
+      "mannwhitney_p": NaN,
+      "auc_dediff_axis": NaN,
+      "auc_neg_tds16": NaN,
+      "group_medians_dediff": {
+        "ATC": 1.113
+      }
+    },
+    "GSE53157": {
+      "counts": {
+        "Normal": 3,
+        "PTC": 7,
+        "PDTC": 5
+      },
+      "kruskal_p": 0.03080742433667183,
+      "pair": "PDTC vs PTC",
+      "mannwhitney_p": 0.7348484992980957,
+      "auc_dediff_axis": 0.4,
+      "auc_neg_tds16": 0.4,
+      "group_medians_dediff": {
+        "Normal": -0.757,
+        "PTC": 0.42,
+        "PDTC": 0.365
+      }
+    }
+  },
+  "km_logrank": {
+    "km_logrank_03_clin_all3_scrna_cox": {
+      "chi2": 27.804,
+      "p_value": 1.3425895327895802e-07,
+      "n_high": 252,
+      "n_low": 252
+    },
+    "km_logrank_04_scpath_resnet_gnn_all3": {
+      "chi2": 19.026,
+      "p_value": 1.2895435589718618e-05,
+      "n_high": 252,
+      "n_low": 252
+    }
+  }
+}
