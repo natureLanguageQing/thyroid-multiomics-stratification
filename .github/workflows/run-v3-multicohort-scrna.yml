@@ -1,0 +1,172 @@
+name: Run V3 Multi-Cohort scRNA Bridge (GSE193581 + GSE232237 + GSE184362)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cohort_run_id:
+        description: "Run ID containing prebuilt tcga-thca-real-cohort artifact"
+        required: false
+        default: "52546133517"
+      n_repeats:
+        description: "Number of 5-fold CV repeats"
+        required: false
+        default: "3"
+      epochs:
+        description: "Max epochs for scPath-ResNet GNN"
+        required: false
+        default: "50"
+      commit_report:
+        description: "Commit BENCHMARK_REPORT_V3.md & CSV back to results/"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  build-v3-multicohort:
+    name: Phase 4.1 — Enrich with GSE232237 + GSE184362 scRNA Bridge
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free runner disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android /usr/share/swift || true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: pip install numpy pandas scipy scikit-learn PyYAML
+      - name: Download prebuilt base cohort artifact (3s!)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/processed
+          gh run download "${{ github.event.inputs.cohort_run_id || '52546133517' }}" \
+            -n tcga-thca-real-cohort -D data/processed
+          find data/processed -mindepth 2 -name 'tcga_thca_real_cohort*' -exec mv -f {} data/processed/ \; || true
+          ls -lh data/processed/
+      - name: Stream GSE232237 + GSE184362 and build V3 multi-cohort bundle
+        run: |
+          python scripts/enrich_multicohort_scrna.py \
+            --base-npz data/processed/tcga_thca_real_cohort.npz \
+            --base-meta data/processed/tcga_thca_real_cohort_meta.json \
+            --out-npz data/processed/tcga_thca_v3_multicohort.npz \
+            --out-meta data/processed/tcga_thca_v3_multicohort_meta.json \
+            --tmp-dir data/raw/tmp_v3
+          ls -lh data/processed/
+      - name: Upload V3 multi-cohort artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tcga-thca-v3-multicohort
+          retention-days: 14
+          path: |
+            data/processed/tcga_thca_v3_multicohort.npz
+            data/processed/tcga_thca_v3_multicohort_meta.json
+
+  v3-matrix:
+    name: "V3 — ${{ matrix.experiment }}"
+    needs: build-v3-multicohort
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment:
+          - 00_clinical_only
+          - 01_clin_gse193581
+          - 02_clin_gse193581_gse232237
+          - 03_clin_all3_scrna_cox
+          - 04_scpath_resnet_gnn_all3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: |
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            numpy pandas scipy scikit-learn torch networkx requests PyYAML
+      - name: Download V3 multi-cohort artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: tcga-thca-v3-multicohort
+          path: data/processed
+      - name: Run V3 experiment ${{ matrix.experiment }}
+        run: |
+          python scripts/run_v3_benchmark.py \
+            --cohort-npz data/processed/tcga_thca_v3_multicohort.npz \
+            --cohort-meta data/processed/tcga_thca_v3_multicohort_meta.json \
+            --out-dir outputs/real_benchmark_v3 \
+            --only "${{ matrix.experiment }}" \
+            --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
+            --epochs "${{ github.event.inputs.epochs || '50' }}" \
+            --batch-size 128 \
+            --device cpu
+      - name: Upload V3 experiment output
+        uses: actions/upload-artifact@v4
+        with:
+          name: v3-${{ matrix.experiment }}
+          retention-days: 30
+          path: outputs/real_benchmark_v3/${{ matrix.experiment }}
+
+  v3-aggregate:
+    name: "V3 — Aggregate Report & Commit Results"
+    needs: [build-v3-multicohort, v3-matrix]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal dependencies
+        run: pip install numpy pandas scipy scikit-learn torch PyYAML
+      - name: Download V3 metadata
+        uses: actions/download-artifact@v4
+        with:
+          name: tcga-thca-v3-multicohort
+          path: data/processed
+      - name: Download all V3 experiment outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v3-*
+          path: outputs/real_benchmark_v3
+          merge-multiple: false
+      - name: Normalize & aggregate BENCHMARK_REPORT_V3.md
+        run: |
+          for d in outputs/real_benchmark_v3/v3-*; do
+            base=$(basename "$d")
+            exp="${base#v3-}"
+            mv "$d" "outputs/real_benchmark_v3/$exp"
+          done
+          python scripts/run_v3_benchmark.py \
+            --cohort-meta data/processed/tcga_thca_v3_multicohort_meta.json \
+            --out-dir outputs/real_benchmark_v3 \
+            --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
+            --aggregate-only
+          cat outputs/real_benchmark_v3/BENCHMARK_REPORT_V3.md
+      - name: Upload unified V3 report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thca-v3-benchmark-report-run-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            outputs/real_benchmark_v3/BENCHMARK_REPORT_V3.md
+            outputs/real_benchmark_v3/ablation_v3_summary.csv
+            outputs/real_benchmark_v3/ablation_v3_summary.json
+            data/processed/tcga_thca_v3_multicohort_meta.json
+      - name: Commit V3 report to results/
+        if: ${{ inputs.commit_report != false }}
+        run: |
+          mkdir -p results
+          cp outputs/real_benchmark_v3/BENCHMARK_REPORT_V3.md results/BENCHMARK_REPORT_V3.md
+          cp outputs/real_benchmark_v3/ablation_v3_summary.csv results/ablation_v3_summary.csv
+          cp outputs/real_benchmark_v3/ablation_v3_summary.json results/ablation_v3_summary.json
+          cp data/processed/tcga_thca_v3_multicohort_meta.json results/tcga_thca_v3_multicohort_meta.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --staged --quiet || (git commit -m "results: V3 multi-cohort scRNA bridge (GSE193581+GSE232237+GSE184362) report (run #${{ github.run_number }})" && git pull --rebase origin main && git push)
