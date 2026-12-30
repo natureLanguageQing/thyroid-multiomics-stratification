@@ -1,0 +1,78 @@
+{
+  "n_patients": 504,
+  "pfi_events": 52,
+  "pfi_event_rate": 0.1032,
+  "lnm_valid": 454,
+  "lnm_pos": 224,
+  "modality_observed_counts": {
+    "rna": 504,
+    "cnv": 489,
+    "snv": 487,
+    "scrna_state": 504
+  },
+  "modality_dims": {
+    "rna": 4003,
+    "cnv": 4003,
+    "snv": 119,
+    "scrna_state": 19
+  },
+  "n_pathways": 99,
+  "scrna_bridge": {
+    "gse193581_states_kept": 8,
+    "gse193581_signature_genes": 359,
+    "scrna_feature_dim": 19
+  },
+  "npz_size_mb": 7.02,
+  "v3_multicohort_scrna": {
+    "gse193581_dim": 19,
+    "gse232237": {
+      "n_ptc": 7,
+      "n_atc": 5,
+      "genes_overlap": 3968
+    },
+    "gse232237_dim": 3,
+    "gse184362": {
+      "n_primary_t": 7,
+      "n_para_p": 6,
+      "n_ln_met": 8,
+      "n_distant_sc": 2,
+      "genes_overlap": 3861
+    },
+    "gse184362_dim": 9,
+    "total_scrna_dim": 31,
+    "all_scrna_features": [
+      "prop_B cell",
+      "prop_Endothelial cell",
+      "prop_Fibroblast",
+      "prop_Malignant cell",
+      "prop_Myeloid cell",
+      "prop_NK cell",
+      "prop_NORM_Epithelial cell",
+      "prop_T cell",
+      "state_follicular_differentiated",
+      "state_ptc_p_emt",
+      "state_atc_dedifferentiated",
+      "state_one_carbon_metabolic",
+      "state_caf_pi16_ecm",
+      "state_macrophage_spp1_tam",
+      "state_t_exhausted_cd8",
+      "state_t_reg",
+      "state_b_gc_tls",
+      "state_endothelial_angiogenic",
+      "state_dediff_axis",
+      "gse232237_atc_up",
+      "gse232237_ptc_up",
+      "gse232237_dediff_axis",
+      "gse184362_lnm_up",
+      "gse184362_lnm_dn",
+      "gse184362_dist_up",
+      "gse184362_dist_dn",
+      "gse184362_tumor_up",
+      "gse184362_para_up",
+      "gse184362_lnm_axis",
+      "gse184362_distant_axis",
+      "gse184362_malignancy_axis"
+    ]
+  },
+  "v3_npz_size_mb": 7.1
+}
