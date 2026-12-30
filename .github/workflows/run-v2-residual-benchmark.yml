@@ -1,0 +1,130 @@
+name: Run V2 Benchmark (Clinical Floor + Inner-CV Tuned + scPath-ResNet)
+
+on:
+  workflow_dispatch:
+    inputs:
+      cohort_run_id:
+        description: "Existing GitHub Actions run ID containing tcga-thca-real-cohort artifact (reuses built cohort in 3s!)"
+        required: false
+        default: "52546133517"
+      n_repeats:
+        description: "Number of 5-fold CV repeats (default 3 = 15 folds)"
+        required: false
+        default: "3"
+      epochs:
+        description: "Max epochs for scPath-ResNet (with in-fold early stopping)"
+        required: false
+        default: "50"
+      commit_report:
+        description: "Commit BENCHMARK_REPORT_V2.md & CSV back to results/"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  v2-matrix:
+    name: "V2 — ${{ matrix.experiment }}"
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        experiment:
+          - 00_clinical_only_cox
+          - 01_clinical_plus_scrna_cox_tuned
+          - 02_rna_only_cox_tuned
+          - 03_multiomics_cox_tuned
+          - 04_scpath_resnet_gnn
+          - 05_scpath_resnet_transformer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu \
+            numpy pandas scipy scikit-learn torch networkx requests PyYAML
+      - name: Fetch prebuilt tcga-thca-real-cohort artifact (3s!)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p data/processed
+          gh run download "${{ github.event.inputs.cohort_run_id || '52546133517' }}" \
+            -n tcga-thca-real-cohort -D data/processed
+          find data/processed -mindepth 2 -name 'tcga_thca_real_cohort*' -exec mv -f {} data/processed/ \; || true
+          ls -lh data/processed/
+      - name: Run V2 experiment ${{ matrix.experiment }}
+        run: |
+          python scripts/run_v2_benchmark.py \
+            --cohort-npz data/processed/tcga_thca_real_cohort.npz \
+            --cohort-meta data/processed/tcga_thca_real_cohort_meta.json \
+            --out-dir outputs/real_benchmark_v2 \
+            --only "${{ matrix.experiment }}" \
+            --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
+            --epochs "${{ github.event.inputs.epochs || '50' }}" \
+            --batch-size 128 \
+            --device cpu
+      - name: Upload experiment output
+        uses: actions/upload-artifact@v4
+        with:
+          name: v2-${{ matrix.experiment }}
+          retention-days: 30
+          path: outputs/real_benchmark_v2/${{ matrix.experiment }}
+
+  v2-aggregate:
+    name: "V2 — Aggregate Report & Commit Results"
+    needs: v2-matrix
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install minimal dependencies
+        run: pip install numpy pandas scipy scikit-learn torch PyYAML
+      - name: Download all V2 experiment outputs
+        uses: actions/download-artifact@v4
+        with:
+          pattern: v2-*
+          path: outputs/real_benchmark_v2
+          merge-multiple: false
+      - name: Normalize layout & aggregate BENCHMARK_REPORT_V2.md
+        run: |
+          for d in outputs/real_benchmark_v2/v2-*; do
+            base=$(basename "$d")
+            exp="${base#v2-}"
+            mv "$d" "outputs/real_benchmark_v2/$exp"
+          done
+          python scripts/run_v2_benchmark.py \
+            --cohort-meta results/tcga_thca_real_cohort_meta.json \
+            --out-dir outputs/real_benchmark_v2 \
+            --n-repeats "${{ github.event.inputs.n_repeats || '3' }}" \
+            --aggregate-only
+          cat outputs/real_benchmark_v2/BENCHMARK_REPORT_V2.md
+      - name: Upload unified V2 benchmark report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thca-v2-benchmark-report-run-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            outputs/real_benchmark_v2/BENCHMARK_REPORT_V2.md
+            outputs/real_benchmark_v2/ablation_v2_summary.csv
+            outputs/real_benchmark_v2/ablation_v2_summary.json
+      - name: Commit V2 report to results/
+        if: ${{ inputs.commit_report != false }}
+        run: |
+          mkdir -p results
+          cp outputs/real_benchmark_v2/BENCHMARK_REPORT_V2.md results/BENCHMARK_REPORT_V2.md
+          cp outputs/real_benchmark_v2/ablation_v2_summary.csv results/ablation_v2_summary.csv
+          cp outputs/real_benchmark_v2/ablation_v2_summary.json results/ablation_v2_summary.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/
+          git diff --staged --quiet || (git commit -m "results: V2 clinical-floor + inner-CV tuned + scPath-ResNet benchmark (run #${{ github.run_number }})" && git pull --rebase origin main && git push)

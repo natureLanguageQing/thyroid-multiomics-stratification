@@ -190,6 +190,79 @@ class MultiTaskLinearBaseline:
         blocks = [modalities[m] for m in order] + [clinical]
         return np.concatenate(blocks, axis=1).astype(np.float32)
 
+    def fit_with_inner_cv(
+        self,
+        modalities: Dict[str, np.ndarray],
+        clinical: np.ndarray,
+        order: List[str],
+        time: np.ndarray,
+        event: np.ndarray,
+        lnm_label: np.ndarray,
+        dediff_score: np.ndarray,
+        alpha_grid: Optional[List[float]] = None,
+        c_grid: Optional[List[float]] = None,
+        n_inner: int = 3,
+        seed: int = 42,
+    ) -> "MultiTaskLinearBaseline":
+        """Tune Cox alpha and Logistic C strictly inside the outer training fold via stratified inner CV."""
+        from sklearn.metrics import roc_auc_score
+        from sklearn.model_selection import StratifiedKFold
+        from thca_multiomics.evaluation.metrics import harrell_c_index
+
+        X = self.concat_features(modalities, clinical, order)
+        alphas = alpha_grid or [0.02, 0.08, 0.25, 0.75, 2.0]
+        cs = c_grid or [0.005, 0.02, 0.1, 0.5]
+
+        # 1) Tune Cox alpha on inner CV
+        skf = StratifiedKFold(n_splits=n_inner, shuffle=True, random_state=seed)
+        best_alpha = alphas[len(alphas) // 2]
+        best_cidx = -1.0
+        for a in alphas:
+            scores = []
+            for itr, iva in skf.split(X, event.astype(int)):
+                m = CoxElasticNetBaseline(alpha=a, l1_ratio=self.cox.l1_ratio, max_iter=200, lr=self.cox.lr)
+                m.fit(X[itr], time[itr], event[itr])
+                ci = harrell_c_index(time[iva], event[iva], m.predict_risk(X[iva]))
+                if not np.isnan(ci):
+                    scores.append(ci)
+            mean_ci = float(np.mean(scores)) if scores else -1.0
+            if mean_ci > best_cidx:
+                best_cidx = mean_ci
+                best_alpha = a
+        self.cox.alpha = best_alpha
+        self.cox.fit(X, time, event)
+
+        # 2) Tune LNM LogisticRegression C on inner CV
+        valid_lnm = ~np.isnan(lnm_label)
+        if valid_lnm.sum() >= 15 and len(np.unique(lnm_label[valid_lnm])) == 2:
+            Xl = X[valid_lnm]
+            yl = lnm_label[valid_lnm].astype(int)
+            skf_l = StratifiedKFold(n_splits=n_inner, shuffle=True, random_state=seed)
+            best_c = cs[len(cs) // 2]
+            best_auc = -1.0
+            for c_val in cs:
+                aucs = []
+                for itr, iva in skf_l.split(Xl, yl):
+                    clf = LogisticRegression(
+                        l1_ratio=0.5, solver="saga", C=c_val, max_iter=800, random_state=seed
+                    )
+                    clf.fit(Xl[itr], yl[itr])
+                    aucs.append(float(roc_auc_score(yl[iva], clf.predict_proba(Xl[iva])[:, 1])))
+                if float(np.mean(aucs)) > best_auc:
+                    best_auc = float(np.mean(aucs))
+                    best_c = c_val
+            self.lnm_clf = LogisticRegression(
+                l1_ratio=0.5, solver="saga", C=best_c, max_iter=1500, random_state=seed
+            )
+            self.lnm_clf.fit(Xl, yl)
+            self.has_lnm_ = True
+        else:
+            self.has_lnm_ = False
+            self.lnm_fallback_prob_ = float(np.nanmean(lnm_label)) if valid_lnm.any() else 0.5
+
+        self.dediff_reg.fit(X, dediff_score)
+        return self
+
     def fit(
         self,
         modalities: Dict[str, np.ndarray],
