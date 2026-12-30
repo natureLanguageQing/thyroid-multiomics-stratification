@@ -1,6 +1,27 @@
 {
   "runs": [
     {
+      "experiment": "00_clinical_only_cox",
+      "modalities": "clinical_only",
+      "c_index_mean": 0.6621568462512372,
+      "c_index_std": 0.05886729816713538,
+      "td_auc_mean": 0.6759363569313144,
+      "ibs_mean": 0.09457047414980148,
+      "surv_ece_mean": 0.061963448935744354,
+      "lnm_auc_mean": 0.7415282738670189,
+      "lnm_auc_std": 0.054479467820631185,
+      "lnm_ece_mean": 0.11167584819615192,
+      "dediff_r_mean": 0.2589837282896042,
+      "oof_c_index": 0.6511363636363636,
+      "oof_c_index_lo": 0.5692083926866471,
+      "oof_c_index_hi": 0.715574927194554,
+      "oof_ibs": 0.09484777033637153,
+      "oof_surv_ece": 0.03020720206048858,
+      "oof_lnm_auc": 0.7301436335403727,
+      "oof_lnm_ece": 0.031978810919932855,
+      "residual_gates": "{}"
+    },
+    {
       "experiment": "01_clinical_plus_scrna_cox_tuned",
       "modalities": "scrna_state",
       "c_index_mean": 0.6777622220093992,

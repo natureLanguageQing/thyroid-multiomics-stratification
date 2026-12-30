@@ -8,6 +8,7 @@
 
 | Experiment | Modalities | PFI C-index | IPCW td-AUC | IBS (↓) | Surv ECE (↓) | LNM AUC | LNM ECE (↓) | Dediff r |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `00_clinical_only_cox` | `clinical_only` | 0.6622 ± 0.0589 | 0.6759 | 0.0946 | 0.0620 | 0.7415 ± 0.0545 | 0.1117 | 0.2590 |
 | `01_clinical_plus_scrna_cox_tuned` | `scrna_state` | 0.6778 ± 0.0723 | 0.6785 | 0.0951 | 0.0581 | 0.8087 ± 0.0284 | 0.1130 | 0.9891 |
 | `02_rna_only_cox_tuned` | `rna` | 0.5422 ± 0.0618 | 0.5234 | 0.1551 | 0.1273 | 0.7436 ± 0.0404 | 0.1889 | 0.9874 |
 | `04_scpath_resnet_gnn` | `rna+cnv+snv+scrna_state` | 0.6643 ± 0.0874 | 0.6643 | 0.0950 | 0.0638 | 0.7722 ± 0.0485 | 0.1098 | 0.9509 |
@@ -17,6 +18,7 @@
 
 | Experiment | OOF C-index (95% CI) | OOF IBS (↓) | OOF Surv ECE (↓) | OOF LNM AUC | OOF LNM ECE (↓) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
+| `00_clinical_only_cox` | 0.6511 (0.5692–0.7156) | 0.0948 | 0.0302 | 0.7301 | 0.0320 |
 | `01_clinical_plus_scrna_cox_tuned` | 0.6997 (0.6242–0.7678) | 0.0912 | 0.0315 | 0.8004 | 0.0728 |
 | `02_rna_only_cox_tuned` | 0.5700 (0.4841–0.6526) | 0.1060 | 0.0662 | 0.7501 | 0.1401 |
 | `04_scpath_resnet_gnn` | 0.6843 (0.6144–0.7456) | 0.0935 | 0.0304 | 0.7729 | 0.0608 |
