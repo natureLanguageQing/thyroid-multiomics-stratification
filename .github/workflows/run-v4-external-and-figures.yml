@@ -1,0 +1,68 @@
+name: Run V4 External Cohort Validation & Publication Figures
+
+on:
+  workflow_dispatch:
+    inputs:
+      v3_run_id:
+        description: "Run ID containing V3 OOF prediction artifacts"
+        required: false
+        default: "52656567974"
+      commit_outputs:
+        description: "Commit EXTERNAL_VALIDATION_REPORT.md & 300-DPI figures to results/"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  external-val-and-figs:
+    name: Phase 4.2 — External PDTC/ATC Validation & Publication Figures
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python dependencies
+        run: pip install numpy pandas scipy scikit-learn matplotlib PyYAML
+      - name: Download V3 OOF prediction artifacts (3s!)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for exp in 00_clinical_only 01_clin_gse193581 02_clin_gse193581_gse232237 03_clin_all3_scrna_cox 04_scpath_resnet_gnn_all3; do
+            mkdir -p "outputs/real_benchmark_v3/$exp"
+            gh run download "${{ github.event.inputs.v3_run_id || '52656567974' }}" \
+              -n "v3-$exp" -D "outputs/real_benchmark_v3/$exp"
+          done
+          ls -lh outputs/real_benchmark_v3/*/
+      - name: Run external GEO validation (GSE33630/65144/76039/53157) & generate 300-DPI figures
+        run: |
+          python scripts/external_validation_and_figures.py \
+            --v3-dir outputs/real_benchmark_v3 \
+            --v2-summary results/ablation_v2_summary.json \
+            --v3-summary results/ablation_v3_summary.json \
+            --fig-dir results/figures \
+            --report-out results/EXTERNAL_VALIDATION_REPORT.md \
+            --json-out results/external_validation_summary.json
+          cat results/EXTERNAL_VALIDATION_REPORT.md
+          ls -lh results/figures/
+      - name: Upload figures & report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: thca-v4-external-validation-and-figures-run-${{ github.run_number }}
+          retention-days: 30
+          path: |
+            results/EXTERNAL_VALIDATION_REPORT.md
+            results/external_validation_summary.json
+            results/figures/*.png
+      - name: Commit report & figures to results/
+        if: ${{ inputs.commit_outputs != false }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add results/EXTERNAL_VALIDATION_REPORT.md results/external_validation_summary.json results/figures/
+          git diff --staged --quiet || (git commit -m "results: Phase 4.2 external GEO PDTC/ATC validation & 300-DPI publication figures (run #${{ github.run_number }})" && git pull --rebase origin main && git push)
