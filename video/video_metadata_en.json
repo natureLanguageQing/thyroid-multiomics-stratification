@@ -1,0 +1,10 @@
+{
+  "video_path": "/home/runner/work/thyroid-multiomics-stratification/thyroid-multiomics-stratification/video/beinengda_thca_multiomics_ep01_en.mp4",
+  "duration_sec": 379.6,
+  "duration_min": "6m19s",
+  "size_mb": 19.5,
+  "resolution": "1920x1080",
+  "fps": 30,
+  "voice": "en-US-GuyNeural",
+  "n_scenes": 10
+}

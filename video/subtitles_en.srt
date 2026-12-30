@@ -1,0 +1,367 @@
+1
+00:00:00,150 --> 00:00:03,389
+Welcome to the Beinengda Institute of Medicine, Wellness,
+
+2
+00:00:03,389 --> 00:00:04,526
+and Health Research.
+
+3
+00:00:04,526 --> 00:00:04,867
+Today,
+
+4
+00:00:04,867 --> 00:00:12,653
+we walk through our end-to-end AI for Science study on single-cell and multi-omics integration for thyroid carcinoma risk stratification.
+
+5
+00:00:12,653 --> 00:00:17,256
+From reproducing recent top-journal baselines and auditing raw TCGA and GEO data,
+
+6
+00:00:17,256 --> 00:00:22,712
+to designing a new residual-bottleneck architecture and validating across independent platforms,
+
+7
+00:00:22,712 --> 00:00:26,520
+every claim in this video is backed by real, leak-free experiments.
+
+8
+00:00:27,320 --> 00:00:31,086
+Although most papillary thyroid carcinomas are indolent,
+
+9
+00:00:31,086 --> 00:00:35,188
+a critical subset develops lymph node metastasis, recurrence,
+
+10
+00:00:35,188 --> 00:00:39,156
+or lethal dedifferentiation into anaplastic thyroid cancer.
+
+11
+00:00:39,156 --> 00:00:43,729
+Auditing all 507 TCGA-THCA patients revealed three hard constraints.
+
+12
+00:00:43,729 --> 00:00:47,898
+First, overall survival has only 16 deaths, just 3.16 percent,
+
+13
+00:00:47,898 --> 00:00:50,790
+making OS unsuitable as a primary endpoint;
+
+14
+00:00:50,790 --> 00:00:56,237
+we instead use the Cell 2018 harmonized Progression-Free Interval with 52 events.
+
+15
+00:00:56,237 --> 00:01:00,675
+Second, lymph node metastasis provides 454 nearly balanced labels,
+
+16
+00:01:00,675 --> 00:01:03,096
+ideal for multi-task regularization.
+
+17
+00:01:03,096 --> 00:01:06,660
+Third, TCGA contains zero anaplastic thyroid cancers,
+
+18
+00:01:06,660 --> 00:01:12,242
+so external single-cell atlases are essential to anchor the dedifferentiation axis.
+
+19
+00:01:13,042 --> 00:01:14,685
+Before designing new models,
+
+20
+00:01:14,685 --> 00:01:18,029
+we surveyed 2024 to 2026 multi-omics survival benchmarks,
+
+21
+00:01:18,029 --> 00:01:22,252
+including pathway-constrained Transformers like Pathformer and SurvPath,
+
+22
+00:01:22,252 --> 00:01:24,892
+collaborative graph models like CoFormerSurv,
+
+23
+00:01:24,892 --> 00:01:28,999
+missing-modality frameworks like DMG-PoE, and the SurvBoard benchmark.
+
+24
+00:01:28,999 --> 00:01:29,586
+Crucially,
+
+25
+00:01:29,586 --> 00:01:35,746
+SurvBoard warned that classical statistical models frequently beat deep learning on survival calibration.
+
+26
+00:01:35,746 --> 00:01:39,031
+Following this discipline, we reproduced ElasticNet-Cox,
+
+27
+00:01:39,031 --> 00:01:41,025
+a Criss-Cross Pathway Transformer,
+
+28
+00:01:41,025 --> 00:01:43,841
+and a Pathway Modular GNN under a single strict,
+
+29
+00:01:43,841 --> 00:01:48,124
+leak-free evaluation suite measuring both discrimination and calibration.
+
+30
+00:01:48,924 --> 00:01:49,227
+Next,
+
+31
+00:01:49,227 --> 00:01:54,254
+we assembled a clean multi-modal cohort of 504 TCGA-THCA patients spanning RNA-seq,
+
+32
+00:01:54,254 --> 00:01:57,221
+ASCAT3 gene-level copy number, somatic mutations,
+
+33
+00:01:57,221 --> 00:02:01,037
+and harmonized clinical outcomes, aligned to 99 Hallmark, KEGG,
+
+34
+00:02:01,037 --> 00:02:02,611
+and thyroid-core pathways.
+
+35
+00:02:02,611 --> 00:02:05,882
+Along the way, we resolved four real-world data traps:
+
+36
+00:02:05,882 --> 00:02:11,453
+76 patients had prior non-thyroid malignancy records polluting default GDC diagnosis arrays;
+
+37
+00:02:11,453 --> 00:02:14,966
+GDC bulk tarball endpoints frequently dropped connections;
+
+38
+00:02:14,966 --> 00:02:18,479
+dense single-cell UMI tables caused out-of-memory crashes;
+
+39
+00:02:18,479 --> 00:02:23,142
+and missing modalities required explicit masks rather than dropping patients.
+
+40
+00:02:23,942 --> 00:02:28,399
+Running 5-fold by 3-repeat leak-free cross-validation in the cloud,
+
+41
+00:02:28,399 --> 00:02:33,455
+with every scaler and feature filter fit strictly inside each training fold,
+
+42
+00:02:33,455 --> 00:02:35,185
+yielded a striking result.
+
+43
+00:02:35,185 --> 00:02:35,584
+First,
+
+44
+00:02:35,584 --> 00:02:43,102
+concatenating over 8,000 raw omics genes into Cox-LASSO collapsed to a C-index of 0.51 due to severe overfitting.
+
+45
+00:02:43,102 --> 00:02:43,567
+Second,
+
+46
+00:02:43,567 --> 00:02:51,750
+biological pathway constraints lifted Transformer and GNN models to 0.646 to 0.650 while cutting calibration error in half.
+
+47
+00:02:51,750 --> 00:02:53,679
+Third, and most surprisingly,
+
+48
+00:02:53,679 --> 00:03:03,392
+just 19 low-noise single-cell state features distilled from GSE193581 plus clinical covariates achieved the highest out-of-fold C-index of 0.7057.
+
+49
+00:03:04,192 --> 00:03:08,234
+Why did 19 single-cell features outperform 8,000 bulk genes?
+
+50
+00:03:08,234 --> 00:03:10,389
+With only 52 progression events,
+
+51
+00:03:10,389 --> 00:03:17,597
+feeding thousands of noisy bulk features directly into deep networks dilutes high-signal biological priors.
+
+52
+00:03:17,597 --> 00:03:21,234
+To solve this, we introduced two targeted innovations.
+
+53
+00:03:21,234 --> 00:03:21,638
+First,
+
+54
+00:03:21,638 --> 00:03:28,172
+scPath-ResNet anchors predictions on a lightly regularized clinical plus single-cell linear skip,
+
+55
+00:03:28,172 --> 00:03:36,188
+while adding a zero-initialized ReZero-gated pathway GNN or Transformer residual branch with asymmetric regularization.
+
+56
+00:03:36,188 --> 00:03:36,659
+Second,
+
+57
+00:03:36,659 --> 00:03:43,058
+we expanded our zero-leakage single-cell bridge across three independent GEO cohorts—GSE193581,
+
+58
+00:03:43,058 --> 00:03:46,628
+GSE232237, and GSE184362—capturing normal, papillary,
+
+59
+00:03:46,628 --> 00:03:49,458
+lymph-node metastatic, distant metastatic,
+
+60
+00:03:49,458 --> 00:03:52,354
+and anaplastic states in 31 crisp features.
+
+61
+00:03:53,154 --> 00:03:56,568
+V2 and V3 experiments validated both directions.
+
+62
+00:03:56,568 --> 00:04:08,658
+scPath-ResNet boosted deep multi-omics out-of-fold C-index from 0.6335 to 0.6897 while achieving the best cross-validated Integrated Brier Score and survival calibration.
+
+63
+00:04:08,658 --> 00:04:14,205
+Its pathway attention weights cleanly prioritized thyroid differentiation TDS,
+
+64
+00:04:14,205 --> 00:04:17,121
+KRAS signaling, estrogen response, Hippo,
+
+65
+00:04:17,121 --> 00:04:19,824
+and epithelial-mesenchymal transition.
+
+66
+00:04:19,824 --> 00:04:20,535
+Meanwhile,
+
+67
+00:04:20,535 --> 00:04:28,927
+fusing all three single-cell cohorts pushed progression-free survival C-index from 0.6511 for clinical-only to 0.6995,
+
+68
+00:04:28,927 --> 00:04:32,412
+with a survival calibration error of just 0.0190.
+
+69
+00:04:33,212 --> 00:04:37,227
+From a clinical perspective, risk stratification is decisive.
+
+70
+00:04:37,227 --> 00:04:41,572
+On pooled out-of-fold Kaplan-Meier curves across all 504 patients,
+
+71
+00:04:41,572 --> 00:04:48,088
+high- and low-risk groups separate sharply with a log-rank p-value of 1.34 times 10 to the minus 7.
+
+72
+00:04:48,088 --> 00:04:51,116
+On the 454-patient lymph node metastasis task,
+
+73
+00:04:51,116 --> 00:05:02,438
+adding our three single-cell cohorts drove ROC-AUC monotonically upward—from 0.7415 with clinical features alone to 0.8209—while maintaining strong probability calibration.
+
+74
+00:05:03,238 --> 00:05:06,249
+To test cross-platform generalizability,
+
+75
+00:05:06,249 --> 00:05:15,130
+we evaluated our single-cell dedifferentiation axis with zero retraining on independent Affymetrix microarray cohorts.
+
+76
+00:05:15,130 --> 00:05:16,033
+In GSE33630,
+
+77
+00:05:16,033 --> 00:05:25,366
+it separated anaplastic from papillary thyroid cancer with an ROC-AUC of 0.9926 and p-value of 2.07 times 10 to the minus 7.
+
+78
+00:05:25,366 --> 00:05:26,269
+In GSE65144,
+
+79
+00:05:26,269 --> 00:05:32,290
+it separated anaplastic tumors from normal thyroid with a perfect AUC of 1.0000.
+
+80
+00:05:32,290 --> 00:05:34,097
+Alongside strong 1-, 3-,
+
+81
+00:05:34,097 --> 00:05:38,763
+and 5-year time-dependent AUCs and 5-year calibration on TCGA,
+
+82
+00:05:38,763 --> 00:05:42,376
+this confirms robust biological transferability.
+
+83
+00:05:43,176 --> 00:05:45,645
+Three key takeaways conclude this study.
+
+84
+00:05:45,645 --> 00:05:46,016
+First,
+
+85
+00:05:46,016 --> 00:05:54,350
+external single-cell dedifferentiation and metastatic niche representations are the primary signal engine in low-event thyroid cohorts.
+
+86
+00:05:54,350 --> 00:05:54,782
+Second,
+
+87
+00:05:54,782 --> 00:06:02,746
+residual-bottleneck pathway architectures prevent high-dimensional overfitting while preserving calibration and interpretability.
+
+88
+00:06:02,746 --> 00:06:03,116
+Third,
+
+89
+00:06:03,116 --> 00:06:09,042
+strict in-fold preprocessing and automated cloud pipelines make every metric fully reproducible.
+
+90
+00:06:09,042 --> 00:06:13,240
+All code, playbooks, and 300-DPI figures are open-sourced on GitHub.
+
+91
+00:06:13,240 --> 00:06:17,623
+Thanks for watching from the Beinengda Institute of Medicine, Wellness,
+
+92
+00:06:17,623 --> 00:06:18,858
+and Health Research.
