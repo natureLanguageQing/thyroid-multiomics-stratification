@@ -50,7 +50,11 @@ from thca_multiomics.evaluation.metrics import (
     survival_ece_km,
     time_dependent_auc_ipcw,
 )
-from thca_multiomics.utils.io import save_json
+
+
+def save_json(obj: object, path: Path) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False), encoding="utf-8")
 
 GPL570_ANNOT_URL = "https://ftp.ncbi.nlm.nih.gov/geo/platforms/GPLnnn/GPL570/annot/GPL570.annot.gz"
 
