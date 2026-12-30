@@ -816,21 +816,19 @@ def build_video() -> None:
             t_local += c_dur
         cursor += dur_clip
 
-        # Render clip: gentle 3% Ken Burns zoom + 0.35s fade in/out + padded audio
-        n_frames = int(math.ceil(dur_clip * 30))
+        # Fast, crystal-clear 1080p stillimage encoding with smooth 0.4s fade-in/out
         vf = (
-            f"scale=1920:1080,"
-            f"zoompan=z='min(zoom+0.00012,1.035)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n_frames}:s=1920x1080:fps=30,"
-            f"fade=t=in:st=0:d=0.35,fade=t=out:st={max(0.1, dur_clip - 0.35):.2f}:d=0.35,format=yuv420p"
+            f"scale=1920:1080,fps=30,"
+            f"fade=t=in:st=0:d=0.40,fade=t=out:st={max(0.1, dur_clip - 0.40):.2f}:d=0.40,format=yuv420p"
         )
         cmd = [
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
-            "-loop", "1", "-i", str(png),
+            "-loop", "1", "-framerate", "30", "-i", str(png),
             "-i", str(mp3),
             "-vf", vf,
             "-af", f"apad=pad_dur={pad_tail}",
             "-t", f"{dur_clip:.3f}",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-c:v", "libx264", "-preset", "veryfast", "-tune", "stillimage", "-crf", "20",
             "-c:a", "aac", "-b:a", "192k", "-ar", "44100",
             str(clip),
         ]
@@ -866,7 +864,7 @@ def build_video() -> None:
             "ffmpeg", "-y", "-hide_banner", "-loglevel", "error",
             "-i", str(raw_mp4),
             "-vf", f"subtitles='{srt_esc}':force_style='{sub_style}'",
-            "-c:v", "libx264", "-preset", "medium", "-crf", "20",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
             "-c:a", "copy", "-movflags", "+faststart",
             str(final_mp4),
         ],
