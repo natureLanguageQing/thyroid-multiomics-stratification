@@ -26,7 +26,13 @@ FIG_DIR = ROOT / "results/figures"
 VIDEO_DIR = ROOT / "video"
 
 W, H = 1920, 1080
-VOICE = "en-US-AndrewNeural"
+VOICE_CANDIDATES = [
+    "en-US-GuyNeural",
+    "en-US-ChristopherNeural",
+    "en-US-AndrewNeural",
+    "en-US-AriaNeural",
+]
+VOICE = VOICE_CANDIDATES[0]
 VOICE_RATE = "+3%"
 
 BG_DARK = (10, 18, 38)
@@ -642,9 +648,25 @@ def render_youtube_cover(out_path: Path) -> None:
     img.save(out_path)
 
 
-async def synthesize_scene_audio(text: str, out_mp3: Path) -> None:
-    comm = edge_tts.Communicate(text=text, voice=VOICE, rate=VOICE_RATE)
-    await comm.save(str(out_mp3))
+async def synthesize_scene_audio(text: str, out_mp3: Path) -> str:
+    last_err: Exception | None = None
+    for v in VOICE_CANDIDATES:
+        for attempt in range(1, 3):
+            try:
+                comm = edge_tts.Communicate(text=text, voice=v, rate=VOICE_RATE)
+                await comm.save(str(out_mp3))
+                if out_mp3.exists() and out_mp3.stat().st_size > 2048:
+                    return v
+            except Exception as exc:
+                last_err = exc
+                await asyncio.sleep(2 * attempt)
+    # Automatic fallback to gTTS if edge-tts blocks runner IP
+    print(f"  [WARN] edge-tts unavailable ({last_err}); falling back to gTTS for {out_mp3.name}", flush=True)
+    from gtts import gTTS  # type: ignore
+
+    tts = gTTS(text=text, lang="en", tld="com", slow=False)
+    tts.save(str(out_mp3))
+    return "gTTS-en-US"
 
 
 def probe_duration(media_path: Path) -> float:
@@ -698,12 +720,17 @@ def build_video() -> None:
     for idx, sc in enumerate(SCENES):
         render_scene_slide(idx, sc, slides_dir / f"{sc['id']}.png")
 
-    print(f"[2/4] Synthesizing English neural voiceover ({VOICE})...", flush=True)
+    print("[2/4] Synthesizing English neural voiceover (edge-tts with retry & gTTS fallback)...", flush=True)
+    used_voices: List[str] = []
+
     async def _all_tts():
         for sc in SCENES:
-            await synthesize_scene_audio(sc["narration"], audio_dir / f"{sc['id']}.mp3")
+            v = await synthesize_scene_audio(sc["narration"], audio_dir / f"{sc['id']}.mp3")
+            used_voices.append(v)
+            await asyncio.sleep(0.8)
 
     asyncio.run(_all_tts())
+    print(f"  Voices used: {sorted(set(used_voices))}", flush=True)
 
     print("[3/4] Encoding 1080p 30fps clips & generating synchronized English SRT...", flush=True)
     srt_lines: List[str] = []

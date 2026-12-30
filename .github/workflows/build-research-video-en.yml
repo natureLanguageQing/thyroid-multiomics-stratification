@@ -31,7 +31,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install Python dependencies
-        run: pip install edge-tts pillow
+        run: pip install edge-tts gTTS pillow
 
       - name: Render English 1080p MP4, SRT subtitles, and YouTube 16:9 thumbnail
         run: |
