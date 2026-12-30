@@ -1,0 +1,73 @@
+name: Render English YouTube Research Video (1080p MP4 + Thumbnail)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish rendered English 1080p MP4 & thumbnail to GitHub Release"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  render-video-en:
+    name: Render English 1080p YouTube Video + Thumbnail (Beinengda Institute)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg & DejaVu fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fontconfig
+          fc-cache -fv > /dev/null
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python dependencies
+        run: pip install edge-tts pillow
+
+      - name: Render English 1080p MP4, SRT subtitles, and YouTube 16:9 thumbnail
+        run: |
+          python scripts/render_research_video_en.py
+          ls -lh video/
+          cat video/video_metadata_en.json
+
+      - name: Upload English video & thumbnail artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: beinengda-thca-multiomics-video-ep01-en
+          retention-days: 30
+          path: |
+            video/beinengda_thca_multiomics_ep01_en.mp4
+            video/cover_16x9_en.png
+            video/subtitles_en.srt
+            video/video_metadata_en.json
+
+      - name: Commit lightweight English thumbnail, subtitles & metadata to video/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/cover_16x9_en.png video/subtitles_en.srt video/video_metadata_en.json
+          git diff --staged --quiet || (git commit -m "video(en): add English YouTube thumbnail, subtitles, and metadata (ep01)" && git pull --rebase origin main && git push)
+
+      - name: Publish GitHub Release v1.0-video-ep01-en
+        if: ${{ inputs.publish_release != false }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0-video-ep01-en"
+          gh release delete "$TAG" -y || true
+          git push origin ":refs/tags/$TAG" || true
+          gh release create "$TAG" \
+            video/beinengda_thca_multiomics_ep01_en.mp4 \
+            video/cover_16x9_en.png \
+            video/subtitles_en.srt \
+            --title "Beinengda Institute Research EP.01 (English): Single-Cell + Multi-Omics Thyroid Cancer Stratification" \
+            --notes "1080p 30fps English neural voiceover (en-US-AndrewNeural) + burned-in subtitles + real 300-DPI figures + YouTube 16:9 thumbnail."

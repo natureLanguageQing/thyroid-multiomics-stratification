@@ -14,6 +14,7 @@ data/processed/*
 outputs/
 .tmp_lit/
 video/_build/
+video/_build_en/
 video/*.mp4
 
 # OS / IDE
