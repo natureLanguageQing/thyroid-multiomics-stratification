@@ -1,0 +1,76 @@
+name: Render Beinengda Research Video Episode (1080p MP4 + Covers)
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_release:
+        description: "Publish rendered 1080p MP4 & covers to GitHub Release (direct browser download link)"
+        required: false
+        default: "true"
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  render-video:
+    name: Render 1080p Research Video + Covers (Beinengda Institute)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and Noto CJK Chinese fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-cjk fontconfig
+          fc-cache -fv > /dev/null
+          fc-list :lang=zh | head -n 5
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Python video/TTS dependencies
+        run: pip install edge-tts pillow
+
+      - name: Render 1080p MP4, SRT subtitles, and 16:9 / 9:16 custom covers
+        run: |
+          python scripts/render_research_video.py
+          ls -lh video/
+          cat video/video_metadata.json
+
+      - name: Upload video & covers artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: beinengda-thca-multiomics-video-ep01
+          retention-days: 30
+          path: |
+            video/beinengda_thca_multiomics_ep01.mp4
+            video/cover_16x9.png
+            video/cover_9x16.png
+            video/subtitles.srt
+            video/video_metadata.json
+
+      - name: Commit lightweight covers, subtitles & metadata to video/
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add video/cover_16x9.png video/cover_9x16.png video/subtitles.srt video/video_metadata.json
+          git diff --staged --quiet || (git commit -m "video: add rendered 16:9 & 9:16 covers, subtitles, and metadata (ep01)" && git pull --rebase origin main && git push)
+
+      - name: Publish GitHub Release with direct MP4 download link
+        if: ${{ inputs.publish_release != false }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="v1.0-video-ep01"
+          gh release delete "$TAG" -y || true
+          git push origin ":refs/tags/$TAG" || true
+          gh release create "$TAG" \
+            video/beinengda_thca_multiomics_ep01.mp4 \
+            video/cover_16x9.png \
+            video/cover_9x16.png \
+            video/subtitles.srt \
+            --title "贝能达医养康研究院科研视频 EP.01：单细胞+多组学甲状腺癌精准预后分层" \
+            --notes "1080p 30fps 中文神经网络配音 + 硬字幕 + 真实 300-DPI 实验图表（附 16:9 B站封面与 9:16 抖音/快手封面）。"
